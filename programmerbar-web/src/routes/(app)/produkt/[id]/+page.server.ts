@@ -1,4 +1,4 @@
-import { getProductById } from '$lib/api/sanity/queries';
+import { getProductById } from '#lib/api/sanity/queries.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';

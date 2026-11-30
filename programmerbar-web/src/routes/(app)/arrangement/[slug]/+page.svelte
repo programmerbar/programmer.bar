@@ -1,10 +1,10 @@
 <script lang="ts">
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
-	import { formatDate, time } from '$lib/utils/date.js';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
+	import { formatDate, time } from '#lib/utils/date.js';
 	import { marked } from 'marked';
 	import { toast } from 'svelte-sonner';
 	import { Calendar, Clock, Share2, ExternalLink } from '@lucide/svelte';
-	import SEO from '$lib/components/SEO.svelte';
+	import SEO from '#lib/components/SEO.svelte';
 
 	function formatTime(
 		timeValue: string | { hour: number; minute: number } | undefined

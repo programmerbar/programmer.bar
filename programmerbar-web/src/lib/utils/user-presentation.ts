@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'svelte';
-import type Pill from '$lib/components/ui/Pill.svelte';
-import type { User } from '$lib/server/db/schemas';
+import type Pill from '#lib/components/ui/Pill.svelte';
+import type { User } from '#lib/server/db/schemas/index.ts';
 
 type Presentation = {
 	label: string;

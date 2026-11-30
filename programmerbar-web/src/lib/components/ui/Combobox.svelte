@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '#lib/utils/cn.ts';
 	import { Check } from '@lucide/svelte';
 	import { Combobox, type WithoutChildrenOrChild, mergeProps } from 'bits-ui';
-	import { getThemeContext } from '$lib/states/theme.svelte';
+	import { getThemeContext } from '#lib/states/theme.svelte.ts';
 
 	type Props = Combobox.RootProps & {
 		inputProps?: WithoutChildrenOrChild<Combobox.InputProps>;
@@ -76,9 +76,9 @@
 						{/snippet}
 					</Combobox.Item>
 				{:else}
-					<span class="text-muted-foreground block px-5 py-2 text-sm dark:text-gray-400"
-						>No results found</span
-					>
+					<span class="text-muted-foreground block px-5 py-2 text-sm dark:text-gray-400">
+						No results found
+					</span>
 				{/each}
 			</Combobox.Content>
 		</div>

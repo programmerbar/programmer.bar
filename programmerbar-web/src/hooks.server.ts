@@ -1,36 +1,37 @@
-import { createAuth } from '$lib/server/auth/lucia';
-import { BoardHistoryService } from '$lib/server/services/board-history.service';
-import { FeideProvider } from '$lib/server/auth/feide';
-import { createDatabase } from '$lib/server/db/drizzle';
-import { BanService } from '$lib/server/services/ban.service';
-import { BeerService } from '$lib/server/services/beer.service';
-import { ContactSubmissionService } from '$lib/server/services/contact-submission.service';
-import { EmailService } from '$lib/server/services/email.service';
-import { EventService } from '$lib/server/services/event.service';
-import { InvitationService } from '$lib/server/services/invitation.service';
-import { NotificationService } from '$lib/server/services/notification.service';
-import { ProducerService } from '$lib/server/services/producer.service';
-import { ProductService } from '$lib/server/services/product.service';
-import { ProductTypeService } from '$lib/server/services/product-type.service';
-import { ShiftService } from '$lib/server/services/shift.service';
-import { StatusService } from '$lib/server/services/status.service';
-import { UserService } from '$lib/server/services/user.service';
-import { PushSubscriptionService } from '$lib/server/services/push-subscription.service';
-import { PushNotificationService } from '$lib/server/services/push-notification.service';
-import type { Handle } from '@sveltejs/kit';
+import { createAuth } from '#lib/server/auth/lucia.ts';
+import { BoardHistoryService } from '#lib/server/services/board-history.service.ts';
+import { FeideProvider } from '#lib/server/auth/feide.ts';
+import { createDatabase } from '#lib/server/db/drizzle.ts';
+import { BanService } from '#lib/server/services/ban.service.ts';
+import { BeerService } from '#lib/server/services/beer.service.ts';
+import { ContactSubmissionService } from '#lib/server/services/contact-submission.service.ts';
+import { EmailService } from '#lib/server/services/email.service.tsx';
+import { EventService } from '#lib/server/services/event.service.ts';
+import { InvitationService } from '#lib/server/services/invitation.service.ts';
+import { NotificationService } from '#lib/server/services/notification.service.ts';
+import { ProducerService } from '#lib/server/services/producer.service.ts';
+import { ProductService } from '#lib/server/services/product.service.ts';
+import { ProductTypeService } from '#lib/server/services/product-type.service.ts';
+import { ShiftService } from '#lib/server/services/shift.service.ts';
+import { StatusService } from '#lib/server/services/status.service.ts';
+import { UserService } from '#lib/server/services/user.service.ts';
+import { PushSubscriptionService } from '#lib/server/services/push-subscription.service.ts';
+import { PushNotificationService } from '#lib/server/services/push-notification.service.ts';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { sequence } from '@sveltejs/kit/hooks';
-import { ImageService } from '$lib/server/services/image.service';
-import { ReferralService } from '$lib/server/services/referral.service';
-import { PendingApplicationService } from '$lib/server/services/pending-application.service';
-import { RateLimitService } from '$lib/server/services/rate-limit.service';
-import { MagicLinkService } from '$lib/server/services/magic-link.service';
-import { csrf } from '$lib/server/csrf';
+import { ImageService } from '#lib/server/services/image.service.ts';
+import { ReferralService } from '#lib/server/services/referral.service.ts';
+import { PendingApplicationService } from '#lib/server/services/pending-application.service.ts';
+import { RateLimitService } from '#lib/server/services/rate-limit.service.ts';
+import { MagicLinkService } from '#lib/server/services/magic-link.service.ts';
+import { csrf } from '#lib/server/csrf.ts';
+import { env } from 'cloudflare:workers';
 
 const setup: Handle = async ({ event, resolve }) => {
 	// Set up primitive services from Cloudflare environment
-	const STATUS_KV = event.platform!.env.STATUS_KV;
-	const R2_BUCKET = event.platform!.env.BUCKET;
-	const DB = event.platform!.env.DB;
+	const STATUS_KV = env.STATUS_KV;
+	const R2_BUCKET = env.BUCKET;
+	const DB = env.DB;
 
 	const banService = new BanService(STATUS_KV);
 	event.locals.banService = banService;
@@ -46,7 +47,7 @@ const setup: Handle = async ({ event, resolve }) => {
 		});
 	}
 
-	const sendEmail = event.platform!.env.EMAIL;
+	const sendEmail = env.EMAIL;
 
 	// Setup database
 	const db = createDatabase(DB);
@@ -59,9 +60,9 @@ const setup: Handle = async ({ event, resolve }) => {
 
 	// Setup feide provider
 	const feideProvider = new FeideProvider(
-		event.platform!.env.FEIDE_CLIENT_ID,
-		event.platform!.env.FEIDE_CLIENT_SECRET,
-		event.platform!.env.FEIDE_REDIRECT_URI
+		env.FEIDE_CLIENT_ID,
+		env.FEIDE_CLIENT_SECRET,
+		env.FEIDE_REDIRECT_URI
 	);
 	event.locals.feideProvider = feideProvider;
 
@@ -88,9 +89,9 @@ const setup: Handle = async ({ event, resolve }) => {
 
 	// Only initialize push notifications if VAPID keys are configured
 	let pushNotificationService: PushNotificationService | undefined;
-	const vapidPublicKey = event.platform?.env.PUBLIC_VAPID_PUBLIC_KEY;
-	const vapidPrivateKey = event.platform?.env.VAPID_PRIVATE_KEY;
-	const vapidSubject = event.platform?.env.VAPID_SUBJECT || 'mailto:web@programmerbar.no';
+	const vapidPublicKey = env.PUBLIC_VAPID_PUBLIC_KEY;
+	const vapidPrivateKey = env.VAPID_PRIVATE_KEY;
+	const vapidSubject = env.VAPID_SUBJECT || 'mailto:web@programmerbar.no';
 
 	if (vapidPublicKey && vapidPrivateKey) {
 		pushNotificationService = new PushNotificationService(event.locals.pushSubscriptionService, {

@@ -1,6 +1,6 @@
-import type { Database } from '$lib/server/db/drizzle';
+import type { Database } from '#lib/server/db/drizzle.ts';
 import { eq, and, count } from 'drizzle-orm';
-import { referrals, users, type ReferralInsert } from '$lib/server/db/schemas';
+import { referrals, users, type ReferralInsert } from '#lib/server/db/schemas/index.ts';
 import { nanoid } from 'nanoid';
 import type { ShiftService } from './shift.service';
 

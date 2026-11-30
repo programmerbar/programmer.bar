@@ -1,6 +1,6 @@
-import { getEvents as getSanityEvents, getRepeatingEvents } from '$lib/api/sanity/echo-cms';
-import { getProducts } from '$lib/api/sanity/queries';
-import { flattenRepeatingEvents } from '$lib/utils/events';
+import { getEvents as getSanityEvents, getRepeatingEvents } from '#lib/api/sanity/echo-cms.ts';
+import { getProducts } from '#lib/api/sanity/queries.ts';
+import { flattenRepeatingEvents } from '#lib/utils/events.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

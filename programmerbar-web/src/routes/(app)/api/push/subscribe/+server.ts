@@ -1,4 +1,4 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
@@ -21,7 +21,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			subscription
 		);
 
-		return json({
+		return Response.json({
 			success: true,
 			subscription: savedSubscription
 		});

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { urlFor } from '$lib/api/sanity/queries';
-	import BeerModal from '$lib/components/ui/BeerModal.svelte';
+	import { urlFor } from '#lib/api/sanity/queries.ts';
+	import BeerModal from '#lib/components/ui/BeerModal.svelte';
 
 	type Product = {
 		name: string;

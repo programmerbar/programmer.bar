@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
-	import { formatDate, time } from '$lib/utils/date';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
+	import { formatDate, time } from '#lib/utils/date.ts';
 	import { enhance } from '$app/forms';
-	import { getUser } from '$lib/states/user.svelte';
+	import { getUser } from '#lib/states/user.svelte.ts';
 	import { X, Plus, Calendar, Clock, Users, ArrowLeft } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
-	import { cn } from '$lib/utils/cn';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
+	import { cn } from '#lib/utils/cn.ts';
 
 	let { data, form } = $props();
 	let user = getUser();
@@ -31,7 +31,7 @@
 				type="button"
 				intent="outline"
 				size="sm"
-				href={resolve('/portal/arrangementer')}
+				href={resolve('portal/arrangementer')}
 				class="inline-flex items-center gap-2"
 			>
 				<ArrowLeft class="h-4 w-4" />
@@ -163,9 +163,9 @@
 				<div class="mt-6 space-y-4">
 					<h2 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Beskrivelse</h2>
 					<p class="text-sm">
-						<span class="text-gray-700 dark:text-gray-300"
-							>{data.event.description || 'Ingen beskrivelse'}</span
-						>
+						<span class="text-gray-700 dark:text-gray-300">
+							{data.event.description || 'Ingen beskrivelse'}
+						</span>
 					</p>
 				</div>
 

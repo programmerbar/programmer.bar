@@ -1,10 +1,10 @@
-import { slugify } from '$lib/utils/strings';
-import { CreateEventSchema } from '$lib/validators';
+import { slugify } from '#lib/utils/strings.ts';
+import { CreateEventSchema } from '#lib/validators.ts';
 import {
 	parseDateTimeLocal,
 	toLocalDateTimeString,
 	toUtcISOStringFromLocal
-} from '$lib/utils/date';
+} from '#lib/utils/date.ts';
 import { addHours, isValid } from 'date-fns';
 
 type CreateEventShiftUser = {

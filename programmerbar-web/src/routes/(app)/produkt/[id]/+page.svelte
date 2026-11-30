@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
-	import { urlFor } from '$lib/api/sanity/queries';
-	import { cn } from '$lib/utils/cn';
-	import ProductDetailsCard from '$lib/components/app/product/ProductDetailsCard.svelte';
-	import SEO from '$lib/components/SEO.svelte';
+	import { urlFor } from '#lib/api/sanity/queries.ts';
+	import { cn } from '#lib/utils/cn.ts';
+	import ProductDetailsCard from '#lib/components/app/product/ProductDetailsCard.svelte';
+	import SEO from '#lib/components/SEO.svelte';
 	import { Image } from '@lucide/svelte';
 	import { marked } from 'marked';
 	import { toast } from 'svelte-sonner';
 	import { onDestroy } from 'svelte';
 	import ClaimConfirmationModal from './_components/ClaimConfirmationModal.svelte';
 	import ClaimVerificationScreen from './_components/ClaimVerificationScreen.svelte';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 
 	let { data } = $props();
 

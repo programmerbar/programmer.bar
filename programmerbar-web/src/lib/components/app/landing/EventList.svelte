@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { Happening } from '$lib/api/sanity/echo-cms';
-	import { time } from '$lib/utils/date';
+	import type { Happening } from '#lib/api/sanity/echo-cms.ts';
+	import { time } from '#lib/utils/date.ts';
 	import { resolve } from '$app/paths';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 
 	type EventWithTime = Happening & { startTime?: string | { hour: number; minute: number } };
 
@@ -81,9 +81,9 @@
 									aria-hidden="true"
 									class="border-primary bg-primary hidden h-16 w-16 shrink-0 flex-col items-center justify-center border-2 text-white sm:flex"
 								>
-									<span class="text-xs leading-tight font-medium uppercase"
-										>{getDayOfWeek(date)}</span
-									>
+									<span class="text-xs leading-tight font-medium uppercase">
+										{getDayOfWeek(date)}
+									</span>
 									<span class="text-xl leading-none font-bold">{getDayNumber(date)}</span>
 									<span class="text-xs leading-tight font-medium">{getMonth(date)}</span>
 								</div>

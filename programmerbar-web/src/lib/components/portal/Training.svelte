@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import type { TrainingItem } from '$lib/utils/training';
-	import { DEFAULT_TRAINING_ITEMS, TRAINING_CATEGORIES } from '$lib/utils/training';
-	import Button from '$lib/components/ui/Button.svelte';
-	import ModalOverlay from '$lib/components/ui/ModalOverlay.svelte';
-	import ModalBackdrop from '$lib/components/ui/ModalBackdrop.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalHeader from '$lib/components/ui/ModalHeader.svelte';
-	import ModalBody from '$lib/components/ui/ModalBody.svelte';
-	import ModalFooter from '$lib/components/ui/ModalFooter.svelte';
+	import { refreshAll } from '$app/navigation';
+	import type { TrainingItem } from '#lib/utils/training.ts';
+	import { DEFAULT_TRAINING_ITEMS, TRAINING_CATEGORIES } from '#lib/utils/training.ts';
+	import Button from '#lib/components/ui/Button.svelte';
+	import ModalOverlay from '#lib/components/ui/ModalOverlay.svelte';
+	import ModalBackdrop from '#lib/components/ui/ModalBackdrop.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalHeader from '#lib/components/ui/ModalHeader.svelte';
+	import ModalBody from '#lib/components/ui/ModalBody.svelte';
+	import ModalFooter from '#lib/components/ui/ModalFooter.svelte';
 
 	interface Props {
 		userId?: string | number | null;
@@ -151,9 +151,9 @@
 				<div class="dark:bg-portal-hover mt-6 rounded-lg bg-gray-50 p-4">
 					<div class="flex items-center justify-between">
 						<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Fremgang</span>
-						<span class="text-sm text-gray-500 dark:text-gray-400"
-							>{completedCount} / {totalCount}</span
-						>
+						<span class="text-sm text-gray-500 dark:text-gray-400">
+							{completedCount} / {totalCount}
+						</span>
 					</div>
 					<div class="dark:bg-portal-border mt-2 h-2 w-full rounded-full bg-gray-200">
 						<div
@@ -197,7 +197,7 @@
 				if (result.type === 'success') {
 					const data = result.data as { trainingCompleted?: boolean } | undefined;
 					if (data?.trainingCompleted) {
-						await invalidateAll();
+						await refreshAll();
 						onsave?.({ completionStatus: { isComplete: true } });
 					}
 				} else if (result.type === 'failure') {

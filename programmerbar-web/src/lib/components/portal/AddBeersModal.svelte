@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ModalOverlay from '$lib/components/ui/ModalOverlay.svelte';
-	import ModalBackdrop from '$lib/components/ui/ModalBackdrop.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import ModalHeader from '$lib/components/ui/ModalHeader.svelte';
-	import ModalBody from '$lib/components/ui/ModalBody.svelte';
-	import ModalFooter from '$lib/components/ui/ModalFooter.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ModalOverlay from '#lib/components/ui/ModalOverlay.svelte';
+	import ModalBackdrop from '#lib/components/ui/ModalBackdrop.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import ModalHeader from '#lib/components/ui/ModalHeader.svelte';
+	import ModalBody from '#lib/components/ui/ModalBody.svelte';
+	import ModalFooter from '#lib/components/ui/ModalFooter.svelte';
 
 	interface Props {
 		isOpen: boolean;

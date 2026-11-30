@@ -1,11 +1,11 @@
-import type { Database } from '$lib/server/db/drizzle';
+import type { Database } from '#lib/server/db/drizzle.ts';
 import {
 	events,
 	shifts,
 	userShifts,
 	type ShiftInsert,
 	type UserShiftInsert
-} from '$lib/server/db/schemas';
+} from '#lib/server/db/schemas/index.ts';
 import { error } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
 

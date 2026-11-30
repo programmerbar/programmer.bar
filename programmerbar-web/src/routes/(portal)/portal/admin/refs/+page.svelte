@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
 	import { UserPlus, ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { SvelteSet, SvelteURLSearchParams } from 'svelte/reactivity';
 

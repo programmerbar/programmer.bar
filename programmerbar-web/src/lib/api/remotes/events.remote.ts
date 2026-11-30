@@ -1,12 +1,13 @@
-import { CreateEventSchema } from '$lib/validators';
-import type { ShiftEmailProps } from '$lib/server/services/email.service';
-import { normalDate } from '$lib/utils/date';
+import { CreateEventSchema } from '#lib/validators.ts';
+import type { ShiftEmailProps } from '#lib/server/services/email.service.tsx';
+import { normalDate } from '#lib/utils/date.ts';
 import { z } from 'zod';
 import { command, getRequestEvent } from '$app/server';
 import { isHttpError } from '@sveltejs/kit';
+import { waitUntil } from 'cloudflare:workers';
 
 export const createEvent = command(CreateEventSchema, async (event) => {
-	const { locals, platform } = getRequestEvent();
+	const { locals } = getRequestEvent();
 
 	if (locals.user?.role !== 'board') {
 		return {
@@ -61,9 +62,7 @@ export const createEvent = command(CreateEventSchema, async (event) => {
 	await locals.eventService.createUserShifts(mappedUserShifts);
 
 	const userIds = Array.from(new Set(mappedUserShifts.flatMap((shift) => shift.userId)));
-	platform?.ctx.waitUntil(
-		sendShiftEmails(locals, userIds, createdEvent.name, createdShifts, shifts)
-	);
+	waitUntil(sendShiftEmails(locals, userIds, createdEvent.name, createdShifts, shifts));
 
 	if (userIds.length > 0) {
 		await locals.notificationService.sendNotifications(userIds, {

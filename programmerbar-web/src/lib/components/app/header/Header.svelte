@@ -1,21 +1,23 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
-	import logo from '$lib/assets/programmerbar-modern.svg';
+	import logo from '#lib/assets/programmerbar-modern.svg';
 	import HeaderItem from './HeaderItem.svelte';
 	import HeaderSignOut from './HeaderSignOut.svelte';
 	import MenuItem from './MenuItem.svelte';
 	import ProgressBar from './ProgressBar.svelte';
 	import { Menu, X, Moon, Sun } from '@lucide/svelte';
 	import MenuSignOut from './MenuSignOut.svelte';
-	import { getUser } from '$lib/states/user.svelte';
+	import { getUser } from '#lib/states/user.svelte.ts';
 	import { resolve } from '$app/paths';
-	import { getAppThemeContext } from '$lib/states/app-theme.svelte';
+	import { getAppThemeContext } from '#lib/states/app-theme.svelte.ts';
 
 	let isOpen = $state(false);
 	let user = getUser();
 	let theme = getAppThemeContext();
 
-	onNavigate(() => {
+	onNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		isOpen = false;
 		document.body.style.overflow = 'auto';
 	});
@@ -43,19 +45,19 @@
 <ProgressBar />
 
 <header class="mx-auto flex w-full max-w-7xl justify-between px-4 py-8">
-	<a href={resolve('/')}>
+	<a href={resolve('')}>
 		<img src={logo} class="h-20 w-20" alt="ProgrammerBar Logo" />
 	</a>
 
 	<ul class="hidden items-center gap-4 md:flex">
-		<HeaderItem to={resolve('/')} name="/hjem" />
-		<HeaderItem to={resolve('/meny')} name="/meny" />
+		<HeaderItem to={resolve('')} name="/hjem" />
+		<HeaderItem to={resolve('meny')} name="/meny" />
 		<HeaderItem to="https://forms.gle/BLdygdoRJgjMbQZj6" name="/booking" />
-		<HeaderItem to={resolve('/om-oss')} name="/om_oss" />
+		<HeaderItem to={resolve('om-oss')} name="/om_oss" />
 		{#if !!user.current}
 			<HeaderSignOut />
 		{:else}
-			<HeaderItem to={resolve('/bli-frivillig')} name="/bli_frivillig" />
+			<HeaderItem to={resolve('bli-frivillig')} name="/bli_frivillig" />
 		{/if}
 		<button
 			onclick={() => theme.toggle()}
@@ -101,14 +103,14 @@
 			</button>
 		</div>
 		<ul class="flex flex-col items-center pt-8">
-			<MenuItem to={resolve('/')} name="/hjem" />
-			<MenuItem to={resolve('/meny')} name="/meny" />
+			<MenuItem to={resolve('')} name="/hjem" />
+			<MenuItem to={resolve('meny')} name="/meny" />
 			<MenuItem to="https://forms.gle/BLdygdoRJgjMbQZj6" name="/booking" />
-			<MenuItem to={resolve('/om-oss')} name="/om_oss" />
+			<MenuItem to={resolve('om-oss')} name="/om_oss" />
 			{#if !!user.current}
 				<MenuSignOut />
 			{:else}
-				<MenuItem to={resolve('/bli-frivillig')} name="/bli_frivillig" />
+				<MenuItem to={resolve('bli-frivillig')} name="/bli_frivillig" />
 			{/if}
 			<li class="mt-8">
 				<button

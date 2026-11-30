@@ -1,7 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { availabilitySchema } from '$lib/validators/availability';
-import { formatDate, parseDateTimeLocal } from '$lib/utils/date';
+import { availabilitySchema } from '#lib/validators/availability.ts';
+import { formatDate, parseDateTimeLocal } from '#lib/utils/date.ts';
 import type { Actions, PageServerLoad } from './$types';
 import {
 	recurringAvailabilitySchema,
@@ -9,7 +9,7 @@ import {
 	dateRangeSchema,
 	wholeDayPeriod,
 	todayInOslo
-} from '$lib/availability-periods';
+} from '#lib/availability-periods.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) error(401, 'Du må logge inn.');

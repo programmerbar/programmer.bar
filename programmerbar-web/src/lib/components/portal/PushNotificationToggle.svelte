@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import {
 		isPushSupported,
 		getNotificationPermission,
@@ -8,10 +8,10 @@
 		subscribeToPush,
 		unsubscribeFromPush,
 		getCurrentSubscription
-	} from '$lib/utils/push-notifications';
-	import { env } from '$env/dynamic/public';
+	} from '#lib/utils/push-notifications.ts';
+	import * as env from '$app/env/public';
 	import { toast } from 'svelte-sonner';
-	import Button from '$lib/components/ui/Button.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 	import { CircleCheck } from '@lucide/svelte';
 
 	const PUBLIC_VAPID_PUBLIC_KEY = env.PUBLIC_VAPID_PUBLIC_KEY || '';
@@ -190,9 +190,9 @@
 					<p class="text-sm text-orange-800 dark:text-orange-200">
 						Brave blokkerer push-varsler som standard. Du må aktivere "Use Google services for push
 						messaging" i
-						<code class="rounded bg-orange-100 px-1 dark:bg-orange-800"
-							>brave://settings/privacy</code
-						>
+						<code class="rounded bg-orange-100 px-1 dark:bg-orange-800">
+							brave://settings/privacy
+						</code>
 						og restarte nettleseren.
 					</p>
 				</div>

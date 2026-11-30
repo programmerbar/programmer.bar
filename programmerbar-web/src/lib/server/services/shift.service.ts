@@ -1,4 +1,4 @@
-import type { Database } from '$lib/server/db/drizzle';
+import type { Database } from '#lib/server/db/drizzle.ts';
 import { events, shifts, userShifts, unavailability, users } from '../db/schemas';
 import { findPlanningConflict, overlaps, type PlannedShift } from '../../shift-planning';
 import { error } from '@sveltejs/kit';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { cn } from '$lib/utils/cn';
-	import { checkboxClass } from '$lib/components/styles/checkbox';
+	import { cn } from '#lib/utils/cn.ts';
+	import { checkboxClass } from '#lib/components/styles/checkbox.ts';
 
 	type Props = HTMLInputAttributes & {
 		checked?: boolean;

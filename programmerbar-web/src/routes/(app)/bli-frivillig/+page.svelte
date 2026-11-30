@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { ERROR_SEARCH_PARAM_ALREADY_REGISTERED } from '$lib/constants';
-	import SEO from '$lib/components/SEO.svelte';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import { ERROR_SEARCH_PARAM_ALREADY_REGISTERED } from '#lib/constants.ts';
+	import SEO from '#lib/components/SEO.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 
 	let { form } = $props();
 
@@ -67,7 +67,7 @@
 			</div>
 		{/if}
 		<a
-			href={resolve('/bli-frivillig/no')}
+			href={resolve('bli-frivillig/no')}
 			class="border-border bg-card-muted hover:bg-card-hover hover:border-primary text-foreground-primary inline-block w-full cursor-pointer border-2 px-4 py-3 text-center font-mono text-sm font-semibold transition-all"
 		>
 			Bli frivillig
@@ -75,7 +75,7 @@
 		<div class="text-center">
 			<p class="text-foreground-secondary mb-2 text-sm">Har du allerede ein konto?</p>
 			<a
-				href={resolve('/auth/feide')}
+				href={resolve('auth/feide')}
 				class="border-border bg-card-muted hover:bg-card-hover hover:border-primary text-foreground-primary inline-block w-fit cursor-pointer border-2 px-4 py-3 text-center font-mono text-sm font-semibold transition-all"
 			>
 				Logg inn

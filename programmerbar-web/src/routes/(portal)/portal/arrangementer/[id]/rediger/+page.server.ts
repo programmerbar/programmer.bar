@@ -1,8 +1,8 @@
 import { error, fail, redirect, isHttpError } from '@sveltejs/kit';
-import { availabilitySchema } from '$lib/validators/availability';
-import type { PlannedShift } from '$lib/shift-planning';
+import { availabilitySchema } from '#lib/validators/availability.ts';
+import type { PlannedShift } from '#lib/shift-planning.ts';
 import type { Actions, PageServerLoad } from './$types';
-import { parseDateTimeLocal } from '$lib/utils/date';
+import { parseDateTimeLocal } from '#lib/utils/date.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	if (locals.user?.role !== 'board') error(403, 'Du har ikke tilgang.');

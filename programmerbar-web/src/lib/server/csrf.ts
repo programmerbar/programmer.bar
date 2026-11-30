@@ -1,4 +1,4 @@
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 function isFormContentType(request: Request): boolean {
 	const contentType = request.headers.get('content-type');

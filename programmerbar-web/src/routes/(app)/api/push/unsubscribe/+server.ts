@@ -1,4 +1,4 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
@@ -15,7 +15,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 		await locals.pushSubscriptionService.unsubscribe(endpoint);
 
-		return json({
+		return Response.json({
 			success: true
 		});
 	} catch (err) {

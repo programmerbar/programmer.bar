@@ -1,6 +1,6 @@
-import type { Database } from '$lib/server/db/drizzle';
+import type { Database } from '#lib/server/db/drizzle.ts';
 import { eq, and, not, inArray, or, sql } from 'drizzle-orm';
-import { users, type User, type UserInsert } from '$lib/server/db/schemas';
+import { users, type User, type UserInsert } from '#lib/server/db/schemas/index.ts';
 
 export class UserService {
 	#db: Database;

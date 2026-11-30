@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { GET_PRODUCTS_QUERY_RESULT } from '@programmerbar/cms/types';
 	import { resolve } from '$app/paths';
-	import { urlFor } from '$lib/api/sanity/queries';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import { urlFor } from '#lib/api/sanity/queries.ts';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 
 	type Props = {
 		products: GET_PRODUCTS_QUERY_RESULT;
@@ -114,8 +114,10 @@
 						onclick={() => goToPage(currentPage - 1)}
 						class="hover:bg-border-light h-5 w-15 min-w-fit cursor-pointer rounded-full pt-0.5 pr-2 pb-0.5 pl-2 text-xs transition-all
 					duration-300 md:w-10"
-						aria-label="Forrige Side">&lt;&lt;</button
+						aria-label="Forrige Side"
 					>
+						&lt;&lt;
+					</button>
 					<div class="w-fitt flex w-1/1 gap-1">
 						{#each Array.from({ length: TOTAL_PAGES }, (_, i) => i) as i (i)}
 							<button
@@ -132,8 +134,10 @@
 						onclick={() => goToPage(currentPage + 1)}
 						class="hover:bg-border-light h-5 w-15 min-w-fit cursor-pointer rounded-full pt-0.5 pr-2 pb-0.5 pl-2 text-xs transition-all
 					duration-300 md:w-10"
-						aria-label="Neste Side">&gt;&gt;</button
+						aria-label="Neste Side"
 					>
+						&gt;&gt;
+					</button>
 				</div>
 			{/if}
 		</ul>

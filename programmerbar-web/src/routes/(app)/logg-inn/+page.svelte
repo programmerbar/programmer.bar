@@ -1,7 +1,7 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
+	import SEO from '#lib/components/SEO.svelte';
 	import { resolve } from '$app/paths';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 	import type { PageProps } from './$types';
 	import { enhance } from '$app/forms';
 
@@ -27,7 +27,7 @@
 		<div class="flex flex-col gap-2">
 			<a
 				class="border-border bg-card-muted hover:bg-card-hover hover:border-primary text-foreground-primary border-2 px-4 py-3 text-center font-mono text-sm font-semibold transition-all"
-				href={resolve('/auth/feide')}
+				href={resolve('auth/feide')}
 			>
 				Fortsett med Feide
 			</a>

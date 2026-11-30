@@ -1,17 +1,17 @@
 <script lang="ts">
-	import ShiftRecommendations from '$lib/components/portal/ShiftRecommendations.svelte';
-	import { invalidateAll } from '$app/navigation';
+	import ShiftRecommendations from '#lib/components/portal/ShiftRecommendations.svelte';
+	import { refreshAll } from '$app/navigation';
 	import type { EventHandler } from 'svelte/elements';
 	import { X, Plus, Save, Clock } from '@lucide/svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import FormInput from '$lib/components/ui/form/FormInput.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Combobox from '$lib/components/ui/Combobox.svelte';
-	import Textarea from '$lib/components/ui/Textarea.svelte';
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
-	import { CreateEventState } from '$lib/states/create-event-state.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import FormInput from '#lib/components/ui/form/FormInput.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Combobox from '#lib/components/ui/Combobox.svelte';
+	import Textarea from '#lib/components/ui/Textarea.svelte';
+	import Checkbox from '#lib/components/ui/Checkbox.svelte';
+	import { CreateEventState } from '#lib/states/create-event-state.svelte.ts';
 	import { differenceInHours } from 'date-fns';
-	import { createEvent } from '$lib/api/remotes/events.remote';
+	import { createEvent } from '#lib/api/remotes/events.remote.ts';
 	import { resolve } from '$app/paths';
 
 	let { data } = $props();
@@ -47,7 +47,7 @@
 			if (result.success) {
 				successMessage = 'Arrangement opprettet! E-post er sendt.';
 				createEventState.reset();
-				await invalidateAll();
+				await refreshAll();
 			} else {
 				error = result.message ?? 'Noe gikk galt ved oppretting av arrangement';
 			}
@@ -72,7 +72,7 @@
 				Opprett arrangementet, legg til vakter og inviter ansvarlige i én og samme arbeidsflyt.
 			</p>
 		</div>
-		<a href={resolve('/portal/arrangementer')} class="sm:ml-auto">
+		<a href={resolve('portal/arrangementer')} class="sm:ml-auto">
 			<Button type="button" intent="outline" class="w-full sm:w-auto">Til arrangementer</Button>
 		</a>
 	</div>
@@ -331,7 +331,7 @@
 		<div
 			class="dark:border-portal-border flex flex-col gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-end"
 		>
-			<a href={resolve('/portal/arrangementer')} class="sm:w-auto">
+			<a href={resolve('portal/arrangementer')} class="sm:w-auto">
 				<Button type="button" intent="outline" class="w-full sm:w-auto">Avbryt</Button>
 			</a>
 			<Button

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import { normalDate } from '$lib/utils/date.js';
+	import { refreshAll } from '$app/navigation';
+	import { normalDate } from '#lib/utils/date.js';
 	import { UserCheck, Mail, Calendar, FileUser, CircleCheck, CircleX } from '@lucide/svelte';
 
 	let { data, form } = $props();
@@ -77,8 +77,9 @@
 									</h3>
 									<div class="mt-1 flex items-center gap-2">
 										<Mail class="h-4 w-4 text-gray-400 dark:text-gray-500" />
-										<span class="text-sm text-gray-600 dark:text-gray-300">{application.email}</span
-										>
+										<span class="text-sm text-gray-600 dark:text-gray-300">
+											{application.email}
+										</span>
 									</div>
 									<div class="mt-1 flex items-center gap-2">
 										<Calendar class="h-4 w-4 text-gray-400 dark:text-gray-500" />
@@ -100,7 +101,7 @@
 									processingId = application.id;
 									return async ({ update }) => {
 										await update();
-										await invalidateAll();
+										await refreshAll();
 										processingId = null;
 									};
 								}}
@@ -129,7 +130,7 @@
 									processingId = application.id;
 									return async ({ update }) => {
 										await update();
-										await invalidateAll();
+										await refreshAll();
 										processingId = null;
 									};
 								}}

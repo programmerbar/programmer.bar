@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ImageUpload from '$lib/components/ui/ImageUpload.svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ImageUpload from '#lib/components/ui/ImageUpload.svelte';
+	import type { SubmitFunction } from '$app/forms';
 
 	interface Producer {
 		id?: string;

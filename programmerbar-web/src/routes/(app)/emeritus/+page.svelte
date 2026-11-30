@@ -1,8 +1,8 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
+	import SEO from '#lib/components/SEO.svelte';
 	import { onMount } from 'svelte';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
-	import BoardMemberEditor from '$lib/components/app/BoardMemberEditor.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
+	import BoardMemberEditor from '#lib/components/app/BoardMemberEditor.svelte';
 	import {
 		formatPeriod,
 		overlapsYear,
@@ -10,7 +10,7 @@
 		sortByFirstMembership,
 		visibleRoles,
 		type BoardMember as Member
-	} from '$lib/board-history';
+	} from '#lib/board-history.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -79,9 +79,9 @@
 	{@const choiceClass =
 		'border-foreground-muted/25 bg-background text-foreground-secondary hover:border-primary/60 hover:bg-primary/5 has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:checked]:text-foreground-primary has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40 flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-colors motion-reduce:transition-none'}
 	<fieldset disabled={!ready} class="mb-5 flex flex-wrap gap-2">
-		<legend class="text-foreground-muted mb-2 text-xs"
-			>Vis informasjon<span class="sr-only">: {label}</span></legend
-		>
+		<legend class="text-foreground-muted mb-2 text-xs">
+			Vis informasjon<span class="sr-only">: {label}</span>
+		</legend>
 		<label class={choiceClass}>
 			<input type="checkbox" bind:checked={options.roles} class="sr-only" />
 			{@render checkboxMark(options.roles)}
@@ -93,8 +93,8 @@
 			Vis perioder
 		</label>
 		{#if allowHistory}
-			<label class={choiceClass}
-				><input
+			<label class={choiceClass}>
+				<input
 					type="checkbox"
 					bind:checked={options.history}
 					disabled={!options.roles}
@@ -124,14 +124,15 @@
 						disabled={!ready}
 						class="text-foreground-muted hover:text-foreground-primary float-right ml-2 text-xs underline"
 						onclick={() => editMember(member)}
-						>Rediger<span class="sr-only"> {member.name}</span></button
 					>
+						Rediger<span class="sr-only"> {member.name}</span>
+					</button>
 				{/if}
 				<span class="block">{member.name}</span>
 				{#if options.periods && membershipPeriod}
-					<span class="text-foreground-muted mt-0.5 block text-xs"
-						>I styret: {membershipPeriod}</span
-					>
+					<span class="text-foreground-muted mt-0.5 block text-xs">
+						I styret: {membershipPeriod}
+					</span>
 				{/if}
 				{#if options.roles && roles.length}
 					<ul class="mt-1 space-y-2">
@@ -197,8 +198,10 @@
 								adding = true;
 								editing = null;
 								saved = false;
-							}}>Legg til medlem</button
+							}}
 						>
+							Legg til medlem
+						</button>
 						<p class="text-foreground-muted text-xs">
 							Du er innlogget som styremedlem og kan redigere historikken her.
 						</p>
@@ -216,9 +219,9 @@
 					{/if}
 				{/if}
 				<div>
-					<label for="board-year" class="text-foreground-primary mb-2 block text-sm font-medium"
-						>Vis styre</label
-					>
+					<label for="board-year" class="text-foreground-primary mb-2 block text-sm font-medium">
+						Vis styre
+					</label>
 					<select
 						id="board-year"
 						disabled={!ready}

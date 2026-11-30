@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { USER_ROLE_FILTER_OPTIONS } from '$lib/utils/user-presentation';
-	import UserBadge from '$lib/components/portal/UserBadge.svelte';
-	import Training from '$lib/components/portal/Training.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
-	import type { User } from '$lib/server/db/schemas/index.js';
-	import { initials } from '$lib/utils/strings.js';
+	import { USER_ROLE_FILTER_OPTIONS } from '#lib/utils/user-presentation.ts';
+	import UserBadge from '#lib/components/portal/UserBadge.svelte';
+	import Training from '#lib/components/portal/Training.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
+	import type { User } from '#lib/server/db/schemas/index.js';
+	import { initials } from '#lib/utils/strings.js';
 	import { Users, Search, ChevronUp, ChevronDown, Eye, UserCog, Check, X } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 
@@ -146,24 +146,30 @@
 					selectedIds = [
 						...new Set([...selectedIds, ...filteredUsers.map((user: User) => user.id)])
 					];
-				}}>Velg alle viste</Button
+				}}
 			>
+				Velg alle viste
+			</Button>
 			<Button
 				class="cursor-pointer disabled:cursor-not-allowed"
 				intent="outline"
 				disabled={!selectedIds.length}
 				onclick={() => {
 					selectedIds = [];
-				}}>Tøm valg</Button
+				}}
 			>
+				Tøm valg
+			</Button>
 			<Button
 				class="w-56 shrink-0 cursor-pointer tabular-nums disabled:cursor-not-allowed"
 				disabled={!selectedUsers.length}
 				onclick={() => {
 					successMessage = '';
 					trainingOpen = true;
-				}}>Start opplæring ({selectedUsers.length})</Button
+				}}
 			>
+				Start opplæring ({selectedUsers.length})
+			</Button>
 			<details bind:this={selectedDropdown} class="relative w-44 max-w-full shrink-0">
 				<summary
 					class="border-portal-border w-full cursor-pointer rounded-lg border px-3 py-2 text-sm tabular-nums"
@@ -399,9 +405,9 @@
 {/snippet}
 
 {#snippet trainingStatus(user: User)}
-	<Pill variant={user.isTrained ? 'green' : 'yellow'}
-		>{user.isTrained ? 'Opplæring fullført' : 'Mangler opplæring'}</Pill
-	>
+	<Pill variant={user.isTrained ? 'green' : 'yellow'}>
+		{user.isTrained ? 'Opplæring fullført' : 'Mangler opplæring'}
+	</Pill>
 {/snippet}
 
 <Training

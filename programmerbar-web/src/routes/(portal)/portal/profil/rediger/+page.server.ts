@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { isValidEmail } from '$lib/validators';
+import { isValidEmail } from '#lib/validators.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

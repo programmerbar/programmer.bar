@@ -1,8 +1,8 @@
 <script lang="ts">
-	import sjufjellLogo from '$lib/assets/7fjell-logo.svg';
-	import { getUser } from '$lib/states/user.svelte';
+	import sjufjellLogo from '#lib/assets/7fjell-logo.svg';
+	import { getUser } from '#lib/states/user.svelte.ts';
 	import { resolve } from '$app/paths';
-	import { PUBLIC_GITHUB_SHA } from '$env/static/public';
+	import { PUBLIC_GITHUB_SHA } from '$app/env/public';
 
 	let user = getUser();
 </script>
@@ -22,8 +22,9 @@
 						Org. nr.: <a
 							class="transition-opacity hover:opacity-100"
 							href="https://www.proff.no/selskap/echo-programmerbar/bergen/medlemsorganisasjoner/IFC3FCQ10PU/"
-							>927 307 898</a
 						>
+							927 307 898
+						</a>
 					</p>
 				</div>
 			</div>
@@ -55,14 +56,16 @@
 					<div>
 						<a
 							class="opacity-80 transition-opacity hover:opacity-100"
-							href="mailto:leder@programmerbar.no">leder@programmerbar.no</a
+							href="mailto:leder@programmerbar.no"
 						>
+							leder@programmerbar.no
+						</a>
 					</div>
 					<p class="opacity-80">
 						Leder tel:
-						<a class="opacity-80 transition-opacity hover:opacity-100" href="tel:+4791992320"
-							>919 92 320</a
-						>
+						<a class="opacity-80 transition-opacity hover:opacity-100" href="tel:+4791992320">
+							919 92 320
+						</a>
 					</p>
 				</div>
 			</div>
@@ -76,30 +79,34 @@
 				<a
 					class="opacity-70 transition-opacity hover:opacity-100"
 					target="_blank"
-					href="https://programmerbar.sanity.studio">Sanity</a
+					href="https://programmerbar.sanity.studio"
 				>
+					Sanity
+				</a>
 				<a
 					class="opacity-70 transition-opacity hover:opacity-100"
 					target="_blank"
-					href="https://github.com/programmerbar/mono">GitHub</a
+					href="https://github.com/programmerbar/mono"
 				>
-				<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('/beer-pong')}
-					>Beer Pong</a
-				>
+					GitHub
+				</a>
+				<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('beer-pong')}>
+					Beer Pong
+				</a>
 				{#if user.current}
-					<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('/portal')}
-						>Portal</a
-					>
+					<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('portal')}>
+						Portal
+					</a>
 				{/if}
 				{#if user.current}
-					<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('/emeritus')}
-						>Emeritus</a
-					>
+					<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('emeritus')}>
+						Emeritus
+					</a>
 				{/if}
 				{#if !user.current}
-					<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('/logg-inn')}
-						>Logg inn</a
-					>
+					<a class="opacity-70 transition-opacity hover:opacity-100" href={resolve('logg-inn')}>
+						Logg inn
+					</a>
 				{/if}
 			</nav>
 

@@ -13,6 +13,8 @@
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a
 		class="text-foreground-primary hover:text-primary text-xl font-semibold transition-colors hover:underline"
-		href={to}>{name}</a
+		href={to}
 	>
+		{name}
+	</a>
 </li>

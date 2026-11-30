@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { urlFor } from '$lib/api/sanity/queries';
+	import { urlFor } from '#lib/api/sanity/queries.ts';
 	import { resolve } from '$app/paths';
-	import { filterProducts } from '$lib/utils/products';
-	import type { FilterState } from '$lib/states/filter-state.svelte';
+	import { filterProducts } from '#lib/utils/products.ts';
+	import type { FilterState } from '#lib/states/filter-state.svelte.ts';
 	import CLIChip from './CLIChip.svelte';
 
 	type Product = ReturnType<typeof filterProducts>[number];

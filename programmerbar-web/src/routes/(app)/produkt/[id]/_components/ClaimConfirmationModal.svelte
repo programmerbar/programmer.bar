@@ -1,5 +1,5 @@
 <script lang="ts">
-	import BeerModal from '$lib/components/ui/BeerModal.svelte';
+	import BeerModal from '#lib/components/ui/BeerModal.svelte';
 
 	type Props = {
 		open: boolean;
@@ -19,9 +19,9 @@
 				<span class="text-foreground-muted">##</span> Bekreft claiming
 			</h2>
 			<p class="text-foreground-secondary">
-				Du er i ferd med å claime <span class="text-foreground-primary font-semibold"
-					>{productName}</span
-				>
+				Du er i ferd med å claime <span class="text-foreground-primary font-semibold">
+					{productName}
+				</span>
 				for {creditCost}
 				{creditCost === 1 ? 'bong' : 'bonger'}.
 			</p>

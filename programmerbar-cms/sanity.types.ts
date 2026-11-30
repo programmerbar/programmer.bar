@@ -12,7 +12,17 @@
  * ---------------------------------------------------------------------------------
  */
 
+export declare const internalGroqTypeReferenceTo: unique symbol;
+
 // Source: schema.json
+export type Price = {
+	_type: "price";
+	ordinary: number;
+	student: number;
+	internal: number;
+	credits?: number;
+};
+
 export type ProductType = {
 	_id: string;
 	_type: "productType";
@@ -20,6 +30,27 @@ export type ProductType = {
 	_updatedAt: string;
 	_rev: string;
 	title: string;
+};
+
+export type ProductTypeReference = {
+	_ref: string;
+	_type: "reference";
+	_weak?: boolean;
+	[internalGroqTypeReferenceTo]?: "productType";
+};
+
+export type SanityImageAssetReference = {
+	_ref: string;
+	_type: "reference";
+	_weak?: boolean;
+	[internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type ProducerReference = {
+	_ref: string;
+	_type: "reference";
+	_weak?: boolean;
+	[internalGroqTypeReferenceTo]?: "producer";
 };
 
 export type Product = {
@@ -31,44 +62,40 @@ export type Product = {
 	sku?: string;
 	name: string;
 	description?: string;
-	productType?: Array<{
-		_ref: string;
-		_type: "reference";
-		_weak?: boolean;
-		_key: string;
-		[internalGroqTypeReferenceTo]?: "productType";
-	}>;
+	productType?: Array<
+		{
+			_key: string;
+		} & ProductTypeReference
+	>;
 	isSoldOut: boolean;
 	priceList: Price;
 	volume?: number;
 	alcoholContent?: number;
 	variants?: Array<string>;
 	image?: {
-		asset?: {
-			_ref: string;
-			_type: "reference";
-			_weak?: boolean;
-			[internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-		};
+		asset?: SanityImageAssetReference;
 		media?: unknown;
 		hotspot?: SanityImageHotspot;
 		crop?: SanityImageCrop;
 		_type: "image";
 	};
-	producer?: {
-		_ref: string;
-		_type: "reference";
-		_weak?: boolean;
-		[internalGroqTypeReferenceTo]?: "producer";
-	};
+	producer?: ProducerReference;
 };
 
-export type Price = {
-	_type: "price";
-	ordinary: number;
-	student: number;
-	internal: number;
-	credits?: number;
+export type SanityImageCrop = {
+	_type: "sanity.imageCrop";
+	top: number;
+	bottom: number;
+	left: number;
+	right: number;
+};
+
+export type SanityImageHotspot = {
+	_type: "sanity.imageHotspot";
+	x: number;
+	y: number;
+	height: number;
+	width: number;
 };
 
 export type Producer = {
@@ -79,17 +106,29 @@ export type Producer = {
 	_rev: string;
 	name: string;
 	logo?: {
-		asset?: {
-			_ref: string;
-			_type: "reference";
-			_weak?: boolean;
-			[internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-		};
+		asset?: SanityImageAssetReference;
 		media?: unknown;
 		hotspot?: SanityImageHotspot;
 		crop?: SanityImageCrop;
 		_type: "image";
 	};
+};
+
+export type MediaFolderReference = {
+	_ref: string;
+	_type: "reference";
+	_weak?: boolean;
+	[internalGroqTypeReferenceTo]?: "media.folder";
+};
+
+export type MediaFolder = {
+	_id: string;
+	_type: "media.folder";
+	_createdAt: string;
+	_updatedAt: string;
+	_rev: string;
+	name?: string;
+	parent?: MediaFolderReference;
 };
 
 export type MediaTag = {
@@ -99,6 +138,12 @@ export type MediaTag = {
 	_updatedAt: string;
 	_rev: string;
 	name?: Slug;
+};
+
+export type Slug = {
+	_type: "slug";
+	current: string;
+	source?: string;
 };
 
 export type Markdown = string;
@@ -129,20 +174,16 @@ export type SanityImageDimensions = {
 	aspectRatio: number;
 };
 
-export type SanityImageHotspot = {
-	_type: "sanity.imageHotspot";
-	x: number;
-	y: number;
-	height: number;
-	width: number;
-};
-
-export type SanityImageCrop = {
-	_type: "sanity.imageCrop";
-	top: number;
-	bottom: number;
-	left: number;
-	right: number;
+export type SanityImageMetadata = {
+	_type: "sanity.imageMetadata";
+	location?: Geopoint;
+	dimensions?: SanityImageDimensions;
+	palette?: SanityImagePalette;
+	lqip?: string;
+	blurHash?: string;
+	thumbHash?: string;
+	hasAlpha?: boolean;
+	isOpaque?: boolean;
 };
 
 export type SanityFileAsset = {
@@ -156,15 +197,22 @@ export type SanityFileAsset = {
 	title?: string;
 	description?: string;
 	altText?: string;
-	sha1hash?: string;
-	extension?: string;
-	mimeType?: string;
-	size?: number;
-	assetId?: string;
+	sha1hash: string;
+	extension: string;
+	mimeType: string;
+	size: number;
+	assetId: string;
 	uploadId?: string;
-	path?: string;
-	url?: string;
+	path: string;
+	url: string;
 	source?: SanityAssetSourceData;
+};
+
+export type SanityAssetSourceData = {
+	_type: "sanity.assetSourceData";
+	name?: string;
+	id?: string;
+	url?: string;
 };
 
 export type SanityImageAsset = {
@@ -178,27 +226,16 @@ export type SanityImageAsset = {
 	title?: string;
 	description?: string;
 	altText?: string;
-	sha1hash?: string;
-	extension?: string;
-	mimeType?: string;
-	size?: number;
-	assetId?: string;
+	sha1hash: string;
+	extension: string;
+	mimeType: string;
+	size: number;
+	assetId: string;
 	uploadId?: string;
-	path?: string;
-	url?: string;
+	path: string;
+	url: string;
 	metadata?: SanityImageMetadata;
 	source?: SanityAssetSourceData;
-};
-
-export type SanityImageMetadata = {
-	_type: "sanity.imageMetadata";
-	location?: Geopoint;
-	dimensions?: SanityImageDimensions;
-	palette?: SanityImagePalette;
-	lqip?: string;
-	blurHash?: string;
-	hasAlpha?: boolean;
-	isOpaque?: boolean;
 };
 
 export type Geopoint = {
@@ -208,39 +245,29 @@ export type Geopoint = {
 	alt?: number;
 };
 
-export type Slug = {
-	_type: "slug";
-	current: string;
-	source?: string;
-};
-
-export type SanityAssetSourceData = {
-	_type: "sanity.assetSourceData";
-	name?: string;
-	id?: string;
-	url?: string;
-};
-
 export type AllSanitySchemaTypes =
-	| ProductType
-	| Product
 	| Price
+	| ProductType
+	| ProductTypeReference
+	| SanityImageAssetReference
+	| ProducerReference
+	| Product
+	| SanityImageCrop
+	| SanityImageHotspot
 	| Producer
+	| MediaFolderReference
+	| MediaFolder
 	| MediaTag
+	| Slug
 	| Markdown
 	| SanityImagePaletteSwatch
 	| SanityImagePalette
 	| SanityImageDimensions
-	| SanityImageHotspot
-	| SanityImageCrop
-	| SanityFileAsset
-	| SanityImageAsset
 	| SanityImageMetadata
-	| Geopoint
-	| Slug
-	| SanityAssetSourceData;
-
-export declare const internalGroqTypeReferenceTo: unique symbol;
+	| SanityFileAsset
+	| SanityAssetSourceData
+	| SanityImageAsset
+	| Geopoint;
 
 // Source: src/queries/products.ts
 // Variable: GET_PRODUCTS_QUERY
@@ -257,12 +284,7 @@ export type GET_PRODUCTS_QUERY_RESULT = Array<{
 	isSoldOut: boolean;
 	priceList: Price;
 	image: {
-		asset?: {
-			_ref: string;
-			_type: "reference";
-			_weak?: boolean;
-			[internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-		};
+		asset?: SanityImageAssetReference;
 		media?: unknown;
 		hotspot?: SanityImageHotspot;
 		crop?: SanityImageCrop;
@@ -289,12 +311,7 @@ export type GET_PRODUCT_BY_ID_QUERY_RESULT = {
 	isSoldOut: boolean;
 	priceList: Price;
 	image: {
-		asset?: {
-			_ref: string;
-			_type: "reference";
-			_weak?: boolean;
-			[internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-		};
+		asset?: SanityImageAssetReference;
 		media?: unknown;
 		hotspot?: SanityImageHotspot;
 		crop?: SanityImageCrop;
@@ -307,10 +324,13 @@ export type GET_PRODUCT_BY_ID_QUERY_RESULT = {
 } | null;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
 	interface SanityQueries {
 		'*[_type == "product" && !(_id in path("drafts.**"))] {\n    _id,\n    sku,\n    name,\n    description,\n    "productTypes": productType[]->{\n        _id,\n        title\n    },\n    isSoldOut,\n    priceList,\n    image,\n    "producer": producer->name,\n    volume,\n    alcoholContent,\n    variants,\n}': GET_PRODUCTS_QUERY_RESULT;
 		'*[_type == "product" && _id == $id && !(_id in path("drafts.**"))] {\n    _id,\n    sku,\n    name,\n    description,\n    "productTypes": productType[]->{\n        _id,\n        title\n    },\n    isSoldOut,\n    priceList,\n    image,\n    "producer": producer->name,\n    volume,\n    alcoholContent,\n    variants,\n}[0]': GET_PRODUCT_BY_ID_QUERY_RESULT;
 	}
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+	interface SanityQueries extends globalThis.SanityQueries {}
 }

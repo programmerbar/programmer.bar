@@ -2,10 +2,7 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "programmerbar-web",
 	"compatibility_date": "2025-11-16",
-	"compatibility_flags": [
-		"nodejs_compat",
-		"nodejs_als"
-	],
+	"compatibility_flags": ["nodejs_compat", "nodejs_als"],
 	"workers_dev": false,
 	"placement": {
 		"mode": "smart"

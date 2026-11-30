@@ -1,6 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { shiftStatistics, semesterFor, assignmentsInSemester, overlaps } from '$lib/shift-planning';
-import { parseDateTimeLocal } from '$lib/utils/date';
+import {
+	shiftStatistics,
+	semesterFor,
+	assignmentsInSemester,
+	overlaps
+} from '#lib/shift-planning.ts';
+import { parseDateTimeLocal } from '#lib/utils/date.ts';
 import { z } from 'zod';
 import type { PageServerLoad } from './$types';
 

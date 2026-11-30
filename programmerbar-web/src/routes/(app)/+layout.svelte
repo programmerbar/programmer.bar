@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Footer from '$lib/components/app/Footer.svelte';
-	import Header from '$lib/components/app/header/Header.svelte';
-	import { createAppThemeContext } from '$lib/states/app-theme.svelte';
+	import Footer from '#lib/components/app/Footer.svelte';
+	import Header from '#lib/components/app/header/Header.svelte';
+	import { createAppThemeContext } from '#lib/states/app-theme.svelte.ts';
 
 	let { children } = $props();
 

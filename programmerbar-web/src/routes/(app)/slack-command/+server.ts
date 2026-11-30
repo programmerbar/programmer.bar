@@ -1,5 +1,6 @@
-import { STATUS, StatusService } from '$lib/server/services/status.service';
+import { STATUS, StatusService } from '#lib/server/services/status.service.ts';
 import type { RequestHandler } from './$types';
+import { env } from 'cloudflare:workers';
 
 type Command = (typeof COMMAND)[keyof typeof COMMAND];
 
@@ -26,7 +27,7 @@ const getStatusNumber = (command: Command) => {
 const isCommand = (command: string | null): command is Command =>
 	Object.values(COMMAND).includes(command as Command);
 
-export const POST: RequestHandler = async ({ locals, request, platform }) => {
+export const POST: RequestHandler = async ({ locals, request }) => {
 	const formData = await request.formData();
 	const command = formData.get('command') as string;
 
@@ -47,8 +48,8 @@ export const POST: RequestHandler = async ({ locals, request, platform }) => {
 	const token = formData.get('token') as string;
 	const channelId = formData.get('channel_id') as string;
 
-	const verificationToken = platform!.env.SLACK_VERIFICATION_TOKEN;
-	const slackChannelId = platform!.env.SLACK_CHANNEL_ID;
+	const verificationToken = env.SLACK_VERIFICATION_TOKEN;
+	const slackChannelId = env.SLACK_CHANNEL_ID;
 
 	if (token !== verificationToken) {
 		console.log('Invalid token:', token);

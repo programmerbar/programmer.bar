@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { cn } from '$lib/utils/cn';
-	import type { extractTypes } from '$lib/utils/products';
-	import { FilterState, SORT_OPTIONS } from '$lib/states/filter-state.svelte';
+	import { cn } from '#lib/utils/cn.ts';
+	import type { extractTypes } from '#lib/utils/products.ts';
+	import { FilterState, SORT_OPTIONS } from '#lib/states/filter-state.svelte.ts';
 	import CLIMultipleSelect from './CLIMultipleSelect.svelte';
 	import CLISelect from './CLISelect.svelte';
 	import CLIPriceRangeSlider from './CLIPriceRangeSlider.svelte';
@@ -102,9 +102,9 @@
 
 		{#if alwaysFilteredByCredits}{:else}
 			<div class="flex items-center justify-between py-2">
-				<label for="hideSoldOut" class="text-foreground-secondary text-xs font-medium"
-					>Skjul utsolgt</label
-				>
+				<label for="hideSoldOut" class="text-foreground-secondary text-xs font-medium">
+					Skjul utsolgt
+				</label>
 				<input
 					type="checkbox"
 					id="hideSoldOut"
@@ -114,9 +114,9 @@
 			</div>
 
 			<div class="flex items-center justify-between py-2">
-				<label for="showStudentPrice" class="text-foreground-secondary text-xs font-medium"
-					>Vis studentpris</label
-				>
+				<label for="showStudentPrice" class="text-foreground-secondary text-xs font-medium">
+					Vis studentpris
+				</label>
 				<input
 					type="checkbox"
 					id="showStudentPrice"

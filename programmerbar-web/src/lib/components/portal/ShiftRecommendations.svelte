@@ -5,9 +5,9 @@
 		type Assignment,
 		type Absence,
 		type Volunteer
-	} from '$lib/shift-planning';
-	import { parseDateTimeLocal, formatDate } from '$lib/utils/date';
-	import Button from '$lib/components/ui/Button.svelte';
+	} from '#lib/shift-planning.ts';
+	import { parseDateTimeLocal, formatDate } from '#lib/utils/date.ts';
+	import Button from '#lib/components/ui/Button.svelte';
 	import { Tooltip } from 'bits-ui';
 	import { Info } from '@lucide/svelte';
 
@@ -111,8 +111,8 @@
 		<p class="text-sm font-medium">
 			{semesterFor(target.startAt).label}
 		</p>
-		<label class="flex flex-col gap-1 text-sm"
-			>Søk etter frivillig
+		<label class="flex flex-col gap-1 text-sm">
+			Søk etter frivillig
 			<input type="search" bind:value={search} class="bg-portal-card rounded border p-2" />
 		</label>
 		<div class="max-h-80 space-y-2 overflow-y-auto">
@@ -131,8 +131,10 @@
 						type="button"
 						size="sm"
 						intent="outline"
-						onclick={() => onselect({ id: user.id, name: user.name })}>Velg</Button
+						onclick={() => onselect({ id: user.id, name: user.name })}
 					>
+						Velg
+					</Button>
 				</div>
 			{:else}<p class="text-sm">Ingen tilgjengelige frivillige som passer søket.</p>{/each}
 		</div>
@@ -150,8 +152,10 @@
 						size="sm"
 						intent="outline"
 						disabled={user.unavailable || user.busy}
-						onclick={() => onselect({ id: user.id, name: user.name })}>Velg</Button
+						onclick={() => onselect({ id: user.id, name: user.name })}
 					>
+						Velg
+					</Button>
 				</div>
 			{/each}
 		</details>

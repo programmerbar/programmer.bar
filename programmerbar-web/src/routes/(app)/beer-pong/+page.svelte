@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import SEO from '#lib/components/SEO.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 </script>
 
 <SEO
@@ -36,9 +36,9 @@
 
 			<li class="border-primary border-l-4 pl-4">
 				<span class="text-foreground-primary font-semibold">Albue:</span>
-				<span class="text-foreground-secondary"
-					>Albuen skal være bak kanten av bordet ved kast.</span
-				>
+				<span class="text-foreground-secondary">
+					Albuen skal være bak kanten av bordet ved kast.
+				</span>
 			</li>
 
 			<li class="border-primary border-l-4 pl-4">

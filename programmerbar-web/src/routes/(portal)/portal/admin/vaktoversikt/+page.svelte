@@ -1,9 +1,9 @@
 ﻿<script lang="ts">
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
 	import { CalendarDays, ChevronUp, ChevronDown, ChevronsUpDown } from '@lucide/svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import { normalDate } from '$lib/utils/date';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import { normalDate } from '#lib/utils/date.ts';
 	let { data } = $props();
 	let search = $state('');
 	let role = $state('normal');
@@ -68,34 +68,37 @@
 			<form method="get" class="flex flex-wrap items-end gap-3">
 				<label
 					class="flex min-w-0 flex-1 flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-200"
-					>Semester
+				>
+					Semester
 					<select
 						name="semester"
 						value={data.semester.id}
 						class="border-portal-border dark:bg-portal-hover rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none dark:text-gray-100"
 					>
-						{#each data.semesters as semester (semester.id)}<option value={semester.id}
-								>{semester.label}</option
-							>{/each}
+						{#each data.semesters as semester (semester.id)}<option value={semester.id}>
+								{semester.label}
+							</option>{/each}
 					</select>
 				</label>
 				<Button type="submit" size="sm">Vis semester</Button>
 			</form>
 		</div>
 		<div class="border-portal-border grid gap-4 border-b px-6 py-4 sm:grid-cols-2">
-			<label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-200"
-				>Søk etter navn
+			<label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+				Søk etter navn
 				<Input type="search" bind:value={search} placeholder="Søk etter frivillig" class="w-full" />
 			</label>
-			<label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-200"
-				>Vis
+			<label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-200">
+				Vis
 				<select
 					bind:value={role}
 					class="border-portal-border dark:bg-portal-hover h-10 rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none dark:text-gray-100"
 				>
 					<option value="normal">Frivillige</option><option value="board">Styret</option><option
-						value="inactive">Inaktive</option
-					><option value="">Alle</option>
+						value="inactive"
+					>
+						Inaktive
+					</option><option value="">Alle</option>
 				</select>
 			</label>
 		</div>
@@ -138,22 +141,24 @@
 								{user.name}
 								{#if user.role !== 'normal'}<span
 										class="mt-1 block text-xs font-normal text-gray-500 dark:text-gray-400"
-										>{user.role === 'board' ? 'Styret' : 'Inaktiv'}</span
-									>{/if}
+									>
+										{user.role === 'board' ? 'Styret' : 'Inaktiv'}
+									</span>{/if}
 							</th>
 							<td class="px-6 py-4 text-right font-medium tabular-nums">{user.completed}</td>
 							<td class="px-6 py-4 text-right tabular-nums">{user.upcoming}</td>
-							<td class="px-6 py-4 whitespace-nowrap"
-								>{user.lastShift ? normalDate(user.lastShift) : 'Ingen'}</td
-							>
+							<td class="px-6 py-4 whitespace-nowrap">
+								{user.lastShift ? normalDate(user.lastShift) : 'Ingen'}
+							</td>
 							<td class="px-6 py-4">
 								{#if user.absences.length}
 									<details>
 										<summary
 											class="cursor-pointer font-medium whitespace-nowrap hover:text-blue-600 dark:hover:text-blue-400"
-											>{user.absences.length}
-											{user.absences.length === 1 ? 'periode' : 'perioder'}</summary
 										>
+											{user.absences.length}
+											{user.absences.length === 1 ? 'periode' : 'perioder'}
+										</summary>
 										<ul class="mt-2 space-y-2 text-xs text-gray-500 dark:text-gray-400">
 											{#each user.absences as absence (absence.id)}<li>
 													{normalDate(absence.startAt)} – {normalDate(absence.endAt)}
@@ -164,11 +169,11 @@
 							</td>
 						</tr>
 					{:else}
-						<tr
-							><td colspan="5" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400"
-								>Ingen frivillige som passer søket. Prøv et annet navn eller endre filtrene.</td
-							></tr
-						>
+						<tr>
+							<td colspan="5" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+								Ingen frivillige som passer søket. Prøv et annet navn eller endre filtrene.
+							</td>
+						</tr>
 					{/each}
 				</tbody>
 			</table>

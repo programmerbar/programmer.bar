@@ -1,10 +1,10 @@
 <script lang="ts">
-	import UserBadge from '$lib/components/portal/UserBadge.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
-	import { initials } from '$lib/utils/strings.js';
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
-	import PushNotificationToggle from '$lib/components/portal/PushNotificationToggle.svelte';
+	import UserBadge from '#lib/components/portal/UserBadge.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
+	import { initials } from '#lib/utils/strings.js';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
+	import PushNotificationToggle from '#lib/components/portal/PushNotificationToggle.svelte';
 
 	let { data } = $props();
 	let user = $derived(data.user);
@@ -160,28 +160,29 @@
 						<div
 							class="dark:border-portal-border dark:bg-portal-hover flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50 p-4"
 						>
-							<span class="text-sm font-medium text-gray-600 dark:text-gray-300"
-								>Antall ganger stått (sem)</span
-							>
-							<span class="text-lg font-semibold text-gray-900 dark:text-gray-100"
-								>{data.timesVolunteered || 0}</span
-							>
+							<span class="text-sm font-medium text-gray-600 dark:text-gray-300">
+								Antall ganger stått (sem)
+							</span>
+							<span class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+								{data.timesVolunteered || 0}
+							</span>
 						</div>
 						<div
 							class="dark:border-portal-border dark:bg-portal-hover flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50 p-4"
 						>
-							<span class="text-sm font-medium text-gray-600 dark:text-gray-300">Antall Bonger</span
-							>
-							<span class="text-lg font-semibold text-gray-900 dark:text-gray-100"
-								>{data.unclaimedBeers || 0}</span
-							>
+							<span class="text-sm font-medium text-gray-600 dark:text-gray-300">
+								Antall Bonger
+							</span>
+							<span class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+								{data.unclaimedBeers || 0}
+							</span>
 						</div>
 						<div
 							class="dark:border-portal-border dark:bg-portal-hover flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50 p-4"
 						>
-							<span class="text-sm font-medium text-gray-600 dark:text-gray-300"
-								>Kommende arrangement</span
-							>
+							<span class="text-sm font-medium text-gray-600 dark:text-gray-300">
+								Kommende arrangement
+							</span>
 							<span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
 								{data.shifts?.length > 0 ? data.shifts[0].event?.name : 'Ingen'}
 							</span>

@@ -77,7 +77,7 @@
 
 			<div class="flex flex-wrap justify-center gap-3">
 				<a
-					href={resolve('/')}
+					href={resolve('')}
 					class="border-border bg-card-muted hover:bg-card-hover hover:border-primary text-foreground-primary border-2 px-4 py-2 text-center font-mono text-sm font-semibold transition-all"
 				>
 					Til forsiden

@@ -2,7 +2,7 @@ import {
 	echoSanityClient,
 	PROGRAMMERBAR_GROUP_QUERY,
 	type StudentGroup
-} from '$lib/api/sanity/echo-cms';
+} from '#lib/api/sanity/echo-cms.ts';
 import { marked } from 'marked';
 import type { PageServerLoad } from './$types';
 

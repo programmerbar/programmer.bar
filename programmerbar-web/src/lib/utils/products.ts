@@ -1,4 +1,4 @@
-import type { FilterState } from '$lib/states/filter-state.svelte';
+import type { FilterState } from '#lib/states/filter-state.svelte.ts';
 import type { GET_PRODUCTS_QUERY_RESULT } from '@programmerbar/cms/types';
 
 export const extractBreweries = (products: GET_PRODUCTS_QUERY_RESULT) => {

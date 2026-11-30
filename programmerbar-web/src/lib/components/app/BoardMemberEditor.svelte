@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { untrack } from 'svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
-	import type { BoardMember, BoardMemberInput } from '$lib/board-history';
+	import type { SubmitFunction } from '$app/forms';
+	import type { BoardMember, BoardMemberInput } from '#lib/board-history.ts';
 
 	let {
 		member,
@@ -87,16 +87,16 @@
 		<input type="hidden" name="revision" value={member?.revision ?? ''} />
 		<input type="hidden" name="member" value={JSON.stringify(draft)} />
 		<fieldset disabled={busy} class="space-y-4">
-			<label class="block space-y-1"
-				><span class="text-sm">Navn</span><input
+			<label class="block space-y-1">
+				<span class="text-sm">Navn</span><input
 					class={inputClass}
 					bind:value={name}
 					required
 					maxlength="150"
-				/></label
-			>
-			<label class="block space-y-1"
-				><span class="text-sm">Vis under</span>
+				/>
+			</label>
+			<label class="block space-y-1">
+				<span class="text-sm">Vis under</span>
 				<select class={inputClass} bind:value={category}>
 					<option value="current">Nåværende styremedlemmer</option>
 					<option value="past">Tidligere styremedlemmer</option>
@@ -106,22 +106,22 @@
 			<fieldset class="space-y-2">
 				<legend class="mb-2 text-sm font-medium">Medlemsperiode i styret</legend>
 				<div class="grid gap-3 sm:grid-cols-2">
-					<label class="block space-y-1"
-						><span class="text-sm">Fra semester</span><input
+					<label class="block space-y-1">
+						<span class="text-sm">Fra semester</span><input
 							class={inputClass}
 							bind:value={start}
 							placeholder="Høst 2025"
 							maxlength="9"
-						/></label
-					>
-					<label class="block space-y-1"
-						><span class="text-sm">Til og med semester</span><input
+						/>
+					</label>
+					<label class="block space-y-1">
+						<span class="text-sm">Til og med semester</span><input
 							class={inputClass}
 							bind:value={end}
 							placeholder="Vår 2026"
 							maxlength="9"
-						/></label
-					>
+						/>
+					</label>
 				</div>
 			</fieldset>
 			<div class="space-y-3">
@@ -133,38 +133,39 @@
 				{#each roles as role, index (role.key)}
 					<fieldset class="border-primary space-y-3 rounded-md border p-3">
 						<legend class="px-1 text-sm">Verv {index + 1}</legend>
-						<label class="block space-y-1"
-							><span class="text-sm">Verv</span><input
+						<label class="block space-y-1">
+							<span class="text-sm">Verv</span><input
 								class={inputClass}
 								bind:value={role.title}
 								required
 								maxlength="150"
-							/></label
-						>
+							/>
+						</label>
 						<div class="grid gap-3 sm:grid-cols-2">
-							<label class="block space-y-1"
-								><span class="text-sm">Fra semester</span><input
+							<label class="block space-y-1">
+								<span class="text-sm">Fra semester</span><input
 									class={inputClass}
 									bind:value={role.start}
 									placeholder="Høst 2025"
 									maxlength="9"
-								/></label
-							>
-							<label class="block space-y-1"
-								><span class="text-sm">Til og med semester</span><input
+								/>
+							</label>
+							<label class="block space-y-1">
+								<span class="text-sm">Til og med semester</span><input
 									class={inputClass}
 									bind:value={role.end}
 									placeholder="Vår 2026"
 									maxlength="9"
-								/></label
-							>
+								/>
+							</label>
 						</div>
 						<button
 							type="button"
 							class={buttonClass}
 							onclick={() => (roles = roles.filter((item) => item.key !== role.key))}
-							>Fjern verv</button
 						>
+							Fjern verv
+						</button>
 					</fieldset>
 				{/each}
 				<button
@@ -173,15 +174,17 @@
 					disabled={roles.length >= 30}
 					onclick={() =>
 						(roles = [...roles, { key: crypto.randomUUID(), title: '', start: '', end: '' }])}
-					>Legg til verv</button
 				>
+					Legg til verv
+				</button>
 			</div>
 			<div class="flex flex-wrap gap-2">
 				<button
 					type="submit"
 					class="bg-primary text-background rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-50"
-					>{busy ? 'Lagrer …' : 'Lagre'}</button
 				>
+					{busy ? 'Lagrer …' : 'Lagre'}
+				</button>
 				<button type="button" class={buttonClass} onclick={onclose}>Avbryt</button>
 			</div>
 		</fieldset>
@@ -198,8 +201,10 @@
 						type="button"
 						class={buttonClass}
 						disabled={busy}
-						onclick={() => (confirmDelete = false)}>Behold</button
+						onclick={() => (confirmDelete = false)}
 					>
+						Behold
+					</button>
 				</div>
 			</form>
 		{:else}
@@ -207,8 +212,10 @@
 				type="button"
 				class="text-sm text-red-500 underline"
 				disabled={busy}
-				onclick={() => (confirmDelete = true)}>Slett oppføringen</button
+				onclick={() => (confirmDelete = true)}
 			>
+				Slett oppføringen
+			</button>
 		{/if}
 	{/if}
 </section>

@@ -1,4 +1,4 @@
-import { getFeideUser } from '$lib/server/auth/feide';
+import { getFeideUser } from '#lib/server/auth/feide.ts';
 import { nanoid } from 'nanoid';
 import type { RequestHandler } from './$types';
 import {
@@ -8,7 +8,7 @@ import {
 	COOKIE_VALUE_BLI_FRIVILLIG,
 	COOKIE_NAME_CODE,
 	COOKIE_NAME_STATE
-} from '$lib/constants';
+} from '#lib/constants.ts';
 
 export const GET: RequestHandler = async ({ locals, cookies, url }) => {
 	const state = url.searchParams.get(COOKIE_NAME_STATE);

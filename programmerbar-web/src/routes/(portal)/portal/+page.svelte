@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Combobox from '$lib/components/ui/Combobox.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
-	import { formatDate } from '$lib/utils/date.js';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Combobox from '#lib/components/ui/Combobox.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
+	import { formatDate } from '#lib/utils/date.js';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import {
@@ -131,13 +131,13 @@
 				>
 					<div class="flex items-center gap-3">
 						<Users class="h-4 w-4 text-gray-600 dark:text-gray-400" />
-						<span class="text-sm font-medium text-gray-700 dark:text-gray-200"
-							>Totale referreringer</span
-						>
+						<span class="text-sm font-medium text-gray-700 dark:text-gray-200">
+							Totale referreringer
+						</span>
 					</div>
-					<span class="text-lg font-bold text-gray-900 dark:text-gray-100"
-						>{data.referralStats.totalReferrals}</span
-					>
+					<span class="text-lg font-bold text-gray-900 dark:text-gray-100">
+						{data.referralStats.totalReferrals}
+					</span>
 				</div>
 
 				<div
@@ -145,12 +145,13 @@
 				>
 					<div class="flex items-center gap-3">
 						<CircleCheck class="h-4 w-4 text-green-600 dark:text-green-400" />
-						<span class="text-sm font-medium text-gray-700 dark:text-gray-200">Fullført 1 vakt</span
-						>
+						<span class="text-sm font-medium text-gray-700 dark:text-gray-200">
+							Fullført 1 vakt
+						</span>
 					</div>
-					<span class="text-lg font-bold text-green-600 dark:text-green-400"
-						>{data.referralStats.completedReferrals}</span
-					>
+					<span class="text-lg font-bold text-green-600 dark:text-green-400">
+						{data.referralStats.completedReferrals}
+					</span>
 				</div>
 
 				<div
@@ -160,9 +161,9 @@
 						<Clock class="h-4 w-4 text-orange-600 dark:text-orange-400" />
 						<span class="text-sm font-medium text-gray-700 dark:text-gray-200">Ventende</span>
 					</div>
-					<span class="text-lg font-bold text-orange-600 dark:text-orange-400"
-						>{data.referralStats.pendingReferrals}</span
-					>
+					<span class="text-lg font-bold text-orange-600 dark:text-orange-400">
+						{data.referralStats.pendingReferrals}
+					</span>
 				</div>
 			</div>
 		</div>
@@ -183,7 +184,7 @@
 				<a
 					href={shift.event?.id
 						? resolve('/(portal)/portal/arrangementer/[id]', { id: shift.event.id })
-						: resolve('/portal/arrangementer')}
+						: resolve('portal/arrangementer')}
 					class="hover:bg-portal-hover block p-4 transition-colors"
 				>
 					<div class="flex items-center justify-between">
@@ -212,9 +213,11 @@
 					<p class="mt-1 text-sm text-gray-400 dark:text-gray-500">
 						Du har ingen vakter å jobbe. Sjekk
 						<a
-							href={resolve('/portal/arrangementer')}
-							class="text-blue-600 hover:underline dark:text-blue-400">arrangementer</a
+							href={resolve('portal/arrangementer')}
+							class="text-blue-600 hover:underline dark:text-blue-400"
 						>
+							arrangementer
+						</a>
 						for å melde deg på nye vakter.
 					</p>
 				</div>

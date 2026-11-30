@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { navigating } from '$app/stores';
+	import { navigating } from '$app/state';
 	import { tweened } from 'svelte/motion';
 
 	let showProgressBar = $state(false);
@@ -7,7 +7,7 @@
 	let interval: ReturnType<typeof setInterval> | undefined;
 
 	$effect(() => {
-		if ($navigating) {
+		if (navigating.to) {
 			progress.set(0).then(() => {
 				showProgressBar = true;
 				interval = setInterval(() => {

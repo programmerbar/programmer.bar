@@ -1,6 +1,7 @@
 import { error, fail, redirect, isHttpError } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import type { EventService } from '$lib/server/services/event.service';
+import type { EventService } from '#lib/server/services/event.service.ts';
+import { waitUntil } from 'cloudflare:workers';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const event = await locals.eventService.findFullEventById(params.id);
@@ -36,7 +37,7 @@ const getMembersFromShift = (event: FullEvent) => {
 };
 
 export const actions: Actions = {
-	delete: async ({ params, locals, platform }) => {
+	delete: async ({ params, locals }) => {
 		if (locals.user?.role === 'board') {
 			const event = await locals.eventService.findFullEventById(params.id);
 
@@ -50,7 +51,7 @@ export const actions: Actions = {
 				});
 
 				// Don't block on sending the emails
-				platform?.ctx.waitUntil(
+				waitUntil(
 					Promise.all(
 						Array.from(usersToNotify.values()).map((user) =>
 							locals.emailService.sendShiftCancelledEmail({

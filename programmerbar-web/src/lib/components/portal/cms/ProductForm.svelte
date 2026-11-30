@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Textarea from '$lib/components/ui/Textarea.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import MultipleSelect from '$lib/components/ui/MultipleSelect.svelte';
-	import ImageUpload from '$lib/components/ui/ImageUpload.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Textarea from '#lib/components/ui/Textarea.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import MultipleSelect from '#lib/components/ui/MultipleSelect.svelte';
+	import ImageUpload from '#lib/components/ui/ImageUpload.svelte';
 	import { Package, Calculator, Tag, Droplets, TriangleAlert } from '@lucide/svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import type { SubmitFunction } from '$app/forms';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
-	import type { ProductUpdate } from '$lib/server/db/schemas';
+	import type { ProductUpdate } from '#lib/server/db/schemas/index.ts';
 
 	interface Producer {
 		id: string;
@@ -217,7 +217,7 @@
 							/>
 							{#if producerOptions.length === 0}
 								<p class="mt-1 text-sm text-amber-600">
-									<a href={resolve('/portal/admin/cms/producers/new')} class="underline">
+									<a href={resolve('portal/admin/cms/producers/new')} class="underline">
 										Legg til produsent først
 									</a>
 								</p>
@@ -407,7 +407,7 @@
 						{/each}
 						{#if productTypeOptions.length === 0}
 							<p class="mt-1 text-sm text-amber-600">
-								<a href={resolve('/portal/admin/cms/product-types/new')} class="underline">
+								<a href={resolve('portal/admin/cms/product-types/new')} class="underline">
 									Legg til produkttyper først
 								</a>
 							</p>

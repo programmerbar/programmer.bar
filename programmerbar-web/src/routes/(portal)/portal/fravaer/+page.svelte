@@ -1,11 +1,11 @@
 ﻿<script lang="ts">
 	import { enhance } from '$app/forms';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { checkboxClass } from '$lib/components/styles/checkbox';
-	import { normalDate, formatDate, parseDateTimeLocal } from '$lib/utils/date';
-	import { recurringPeriods, recurringAvailabilitySchema } from '$lib/availability-periods';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { checkboxClass } from '#lib/components/styles/checkbox.ts';
+	import { normalDate, formatDate, parseDateTimeLocal } from '#lib/utils/date.ts';
+	import { recurringPeriods, recurringAvailabilitySchema } from '#lib/availability-periods.ts';
 	let { data, form } = $props();
 	let mode = $state('single');
 	let startDate = $state('');
@@ -73,25 +73,25 @@
 		<fieldset disabled={saving} class="space-y-5">
 			<legend class="sr-only">Registrer når du ikke kan stå</legend>
 			<div class="flex flex-wrap gap-4">
-				<label class="flex items-center gap-2"
-					><input type="radio" name="mode" value="single" bind:group={mode} />En periode</label
-				>
-				<label class="flex items-center gap-2"
-					><input type="radio" name="mode" value="recurring" bind:group={mode} />Faste ukedager</label
-				>
+				<label class="flex items-center gap-2">
+					<input type="radio" name="mode" value="single" bind:group={mode} />En periode
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="radio" name="mode" value="recurring" bind:group={mode} />Faste ukedager
+				</label>
 			</div>
 			<div class="grid gap-4 sm:grid-cols-2">
-				<label class="flex flex-col gap-2"
-					>Fra dato<Input
+				<label class="flex flex-col gap-2">
+					Fra dato<Input
 						type="date"
 						name="startDate"
 						bind:value={startDate}
 						min={data.today}
 						required
-					/></label
-				>
-				<label class="flex flex-col gap-2"
-					>Til og med<Input
+					/>
+				</label>
+				<label class="flex flex-col gap-2">
+					Til og med<Input
 						type="date"
 						name="endDate"
 						bind:value={endDate}
@@ -100,29 +100,24 @@
 						aria-describedby={mode === 'single' ? 'end-date-hint' : undefined}
 					/>
 					{#if mode === 'single'}
-						<span id="end-date-hint" class="text-sm text-gray-500 dark:text-gray-400"
-							>La stå tomt for samme dato som «Fra dato».</span
-						>
-					{/if}</label
-				>
+						<span id="end-date-hint" class="text-sm text-gray-500 dark:text-gray-400">
+							La stå tomt for samme dato som «Fra dato».
+						</span>
+					{/if}
+				</label>
 			</div>
-			<label class="flex items-center gap-2"
-				><input type="checkbox" class={checkboxClass} bind:checked={allDay} />Hele dager</label
-			>
+			<label class="flex items-center gap-2">
+				<input type="checkbox" class={checkboxClass} bind:checked={allDay} />Hele dager
+			</label>
 			<input type="hidden" name="allDay" value={String(allDay)} />
 			{#if !allDay}
 				<div class="grid gap-4 sm:grid-cols-2">
-					<label class="flex flex-col gap-2"
-						>Fra klokken<Input
-							type="time"
-							name="startTime"
-							bind:value={startTime}
-							required
-						/></label
-					>
-					<label class="flex flex-col gap-2"
-						>Til klokken<Input type="time" name="endTime" bind:value={endTime} required /></label
-					>
+					<label class="flex flex-col gap-2">
+						Fra klokken<Input type="time" name="startTime" bind:value={startTime} required />
+					</label>
+					<label class="flex flex-col gap-2">
+						Til klokken<Input type="time" name="endTime" bind:value={endTime} required />
+					</label>
 				</div>
 				<p class="text-sm">
 					{#if mode === 'recurring'}
@@ -140,15 +135,15 @@
 					<legend class="mb-2 font-medium">Hvilke ukedager?</legend>
 					<div class="flex flex-wrap gap-4">
 						{#each days as day (day.value)}
-							<label class="flex items-center gap-2"
-								><input
+							<label class="flex items-center gap-2">
+								<input
 									type="checkbox"
 									class={checkboxClass}
 									name="weekdays"
 									value={day.value}
 									bind:group={weekdays}
-								/>{day.label}</label
-							>
+								/>{day.label}
+							</label>
 						{/each}
 					</div>
 				</fieldset>
@@ -173,9 +168,9 @@
 					</details>
 				{/if}
 			{/if}
-			<Button type="submit" disabled={saving || (mode === 'recurring' && !preview.length)}
-				>{saving ? 'Lagrer …' : 'Lagre'}</Button
-			>
+			<Button type="submit" disabled={saving || (mode === 'recurring' && !preview.length)}>
+				{saving ? 'Lagrer …' : 'Lagre'}
+			</Button>
 		</fieldset>
 	</form>
 	<Heading level={2}>Registrerte perioder</Heading>
@@ -183,9 +178,9 @@
 		<form method="post" action="?/deleteSelected" use:enhance class="flex items-center gap-3">
 			{#each selected as id (id)}<input type="hidden" name="ids" value={id} />{/each}
 			<Button type="submit" intent="danger" size="sm">Slett valgte ({selected.length})</Button>
-			<Button type="button" intent="outline" size="sm" onclick={() => (selectedIds = [])}
-				>Opphev valg</Button
-			>
+			<Button type="button" intent="outline" size="sm" onclick={() => (selectedIds = [])}>
+				Opphev valg
+			</Button>
 		</form>
 	{/if}
 	{#each data.groups as group (group.key)}
@@ -204,8 +199,9 @@
 					</form>
 				</div>
 				<details class="mt-3">
-					<summary class="cursor-pointer text-sm font-medium">Vis dager / fjern enkeltdager</summary
-					>
+					<summary class="cursor-pointer text-sm font-medium">
+						Vis dager / fjern enkeltdager
+					</summary>
 					<ul class="divide-portal-border mt-2 divide-y">
 						{#each group.periods as absence (absence.id)}
 							<li class="flex flex-wrap items-center justify-between gap-3 py-3">
@@ -216,8 +212,10 @@
 										type="submit"
 										intent="outline"
 										size="sm"
-										aria-label={`Fjern ${formatDate(absence.startAt)}`}>Fjern denne dagen</Button
+										aria-label={`Fjern ${formatDate(absence.startAt)}`}
 									>
+										Fjern denne dagen
+									</Button>
 								</form>
 							</li>
 						{/each}

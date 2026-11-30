@@ -1,17 +1,17 @@
 <script lang="ts">
-	import ShiftRecommendations from '$lib/components/portal/ShiftRecommendations.svelte';
+	import ShiftRecommendations from '#lib/components/portal/ShiftRecommendations.svelte';
 	import { X, Plus, Save, Trash2, Clock } from '@lucide/svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import FormInput from '$lib/components/ui/form/FormInput.svelte';
-	import Combobox from '$lib/components/ui/Combobox.svelte';
-	import Textarea from '$lib/components/ui/Textarea.svelte';
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import FormInput from '#lib/components/ui/form/FormInput.svelte';
+	import Combobox from '#lib/components/ui/Combobox.svelte';
+	import Textarea from '#lib/components/ui/Textarea.svelte';
+	import Checkbox from '#lib/components/ui/Checkbox.svelte';
 	import { enhance } from '$app/forms';
-	import { CreateEventState } from '$lib/states/create-event-state.svelte';
-	import { toLocalDateTimeString as toDateTimeLocalInput } from '$lib/utils/date.js';
+	import { CreateEventState } from '#lib/states/create-event-state.svelte.ts';
+	import { toLocalDateTimeString as toDateTimeLocalInput } from '#lib/utils/date.js';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import Heading from '$lib/components/ui/Heading.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
 	import { differenceInHours } from 'date-fns';
 
 	let { data, form } = $props();
@@ -367,7 +367,7 @@
 		<div
 			class="dark:border-portal-border flex flex-col gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-end"
 		>
-			<a href={resolve('/portal/arrangementer')} class="sm:w-auto">
+			<a href={resolve('portal/arrangementer')} class="sm:w-auto">
 				<Button type="button" intent="outline" class="w-full sm:w-auto">Avbryt</Button>
 			</a>
 			<Button

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Database } from '../db/drizzle';
 
-vi.mock('$lib/server/db/schemas', () => ({ events: {}, shifts: {}, userShifts: {} }));
+vi.mock('#lib/server/db/schemas/index.ts', () => ({ events: {}, shifts: {}, userShifts: {} }));
 
 import { EventService } from './event.service';
 

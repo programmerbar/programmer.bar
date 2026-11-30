@@ -1,4 +1,4 @@
-import { UserRoleSchema } from '$lib/validators';
+import { UserRoleSchema } from '#lib/validators.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 

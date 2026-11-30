@@ -1,5 +1,5 @@
 import { form, getRequestEvent } from '$app/server';
-import { validateTurnstile } from '$lib/server/turnstile';
+import { validateTurnstile } from '#lib/server/turnstile.ts';
 import { fail } from '@sveltejs/kit';
 import z from 'zod';
 

@@ -5,13 +5,13 @@ export const GET: RequestHandler = async ({ params, locals, setHeaders }) => {
 	const { id } = params;
 
 	if (!id) {
-		throw error(400, { message: 'Image ID is required' });
+		throw error(400, 'Image ID is required');
 	}
 
 	const object = await locals.imageService.get(id);
 
 	if (!object) {
-		throw error(404, { message: 'Image not found' });
+		throw error(404, 'Image not found');
 	}
 
 	const imageBuffer = await object.arrayBuffer();

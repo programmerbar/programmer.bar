@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Beer, Lock, Users, Loader, Clock } from '@lucide/svelte';
-	import { cn } from '$lib/utils/cn.js';
+	import { cn } from '#lib/utils/cn.ts';
 	import { enhance } from '$app/forms';
 
 	let { data } = $props();

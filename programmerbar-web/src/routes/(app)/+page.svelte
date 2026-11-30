@@ -1,11 +1,11 @@
 <script lang="ts">
-	import ContactForm from '$lib/components/app/landing/ContactForm.svelte';
-	import EventList from '$lib/components/app/landing/EventList.svelte';
-	import Hero from '$lib/components/app/landing/Hero.svelte';
-	import Map from '$lib/components/app/landing/Map.svelte';
-	import MenuList from '$lib/components/app/landing/MenuList.svelte';
-	import StatusBanner from '$lib/components/app/landing/StatusBanner.svelte';
-	import SEO from '$lib/components/SEO.svelte';
+	import ContactForm from '#lib/components/app/landing/ContactForm.svelte';
+	import EventList from '#lib/components/app/landing/EventList.svelte';
+	import Hero from '#lib/components/app/landing/Hero.svelte';
+	import Map from '#lib/components/app/landing/Map.svelte';
+	import MenuList from '#lib/components/app/landing/MenuList.svelte';
+	import StatusBanner from '#lib/components/app/landing/StatusBanner.svelte';
+	import SEO from '#lib/components/SEO.svelte';
 
 	let { data } = $props();
 	let { products, events, status } = $derived(data);

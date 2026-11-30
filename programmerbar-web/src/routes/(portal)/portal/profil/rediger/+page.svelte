@@ -1,13 +1,13 @@
 <script lang="ts">
-	import UserBadge from '$lib/components/portal/UserBadge.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { initials } from '$lib/utils/strings.js';
+	import UserBadge from '#lib/components/portal/UserBadge.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { initials } from '#lib/utils/strings.js';
 	import { enhance } from '$app/forms';
 	import { ArrowLeft } from '@lucide/svelte';
-	import type { User } from '$lib/server/db/schemas/index.js';
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
+	import type { User } from '#lib/server/db/schemas/index.js';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
 	import type { SubmitFunction } from './$types.js';
 
 	let { data } = $props();
@@ -84,18 +84,18 @@
 						<div
 							class="dark:border-portal-border dark:bg-portal-hover rounded-lg border border-gray-200 bg-gray-50 p-4"
 						>
-							<span class="mb-1 block text-sm font-medium text-gray-500 dark:text-gray-400"
-								>Navn</span
-							>
+							<span class="mb-1 block text-sm font-medium text-gray-500 dark:text-gray-400">
+								Navn
+							</span>
 							<p class="text-sm text-gray-900 dark:text-gray-100">{user.name}</p>
 							<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Kan ikke endres</p>
 						</div>
 						<div
 							class="dark:border-portal-border dark:bg-portal-hover rounded-lg border border-gray-200 bg-gray-50 p-4"
 						>
-							<span class="mb-1 block text-sm font-medium text-gray-500 dark:text-gray-400"
-								>Hovedepost</span
-							>
+							<span class="mb-1 block text-sm font-medium text-gray-500 dark:text-gray-400">
+								Hovedepost
+							</span>
 							<p class="text-sm text-gray-900 dark:text-gray-100">{user.email}</p>
 							<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Kan ikke endres</p>
 						</div>

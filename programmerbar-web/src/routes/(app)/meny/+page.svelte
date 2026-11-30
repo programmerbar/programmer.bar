@@ -1,14 +1,14 @@
 <script lang="ts">
-	import ProductPreview from '$lib/components/app/meny/ProductPreview.svelte';
-	import ProductSidebar from '$lib/components/app/meny/ProductSidebar.svelte';
+	import ProductPreview from '#lib/components/app/meny/ProductPreview.svelte';
+	import ProductSidebar from '#lib/components/app/meny/ProductSidebar.svelte';
 	import {
 		filterProducts,
 		extractBreweries,
 		extractPriceRange,
 		extractTypes
-	} from '$lib/utils/products';
-	import { FilterState } from '$lib/states/filter-state.svelte';
-	import SEO from '$lib/components/SEO.svelte';
+	} from '#lib/utils/products.ts';
+	import { FilterState } from '#lib/states/filter-state.svelte.ts';
+	import SEO from '#lib/components/SEO.svelte';
 
 	let { data } = $props();
 

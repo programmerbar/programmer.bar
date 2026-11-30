@@ -1,5 +1,5 @@
-import type { Database } from '$lib/server/db/drizzle';
-import * as table from '$lib/server/db/schemas';
+import type { Database } from '#lib/server/db/drizzle.ts';
+import * as table from '#lib/server/db/schemas/index.ts';
 import { and, eq, isNull, desc } from 'drizzle-orm';
 import type { PushNotificationService } from './push-notification.service';
 

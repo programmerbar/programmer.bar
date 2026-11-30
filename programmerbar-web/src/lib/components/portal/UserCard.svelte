@@ -1,8 +1,8 @@
 <script lang="ts">
 	import UserBadge from './UserBadge.svelte';
-	import { initials, mailto } from '$lib/utils/strings';
-	import type { User } from '$lib/server/db/schemas';
-	import { cn } from '$lib/utils/cn';
+	import { initials, mailto } from '#lib/utils/strings.ts';
+	import type { User } from '#lib/server/db/schemas/index.ts';
+	import { cn } from '#lib/utils/cn.ts';
 
 	interface Props {
 		user: User;
@@ -40,8 +40,9 @@
 		<div
 			class="dark:border-portal-border dark:bg-portal-hover flex h-16 w-16 items-center justify-center rounded-full border border-gray-300 bg-gray-200"
 		>
-			<span class="text-lg font-medium text-gray-600 dark:text-gray-300">{initials(user.name)}</span
-			>
+			<span class="text-lg font-medium text-gray-600 dark:text-gray-300">
+				{initials(user.name)}
+			</span>
 		</div>
 	</div>
 

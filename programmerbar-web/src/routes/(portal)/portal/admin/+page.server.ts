@@ -1,5 +1,5 @@
-import { UserRoleSchema } from '$lib/validators';
-import { isTrainingComplete } from '$lib/utils/training';
+import { UserRoleSchema } from '#lib/validators.ts';
+import { isTrainingComplete } from '#lib/utils/training.ts';
 import { redirect, fail, type Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 

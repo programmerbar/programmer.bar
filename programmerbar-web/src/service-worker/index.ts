@@ -3,12 +3,17 @@
 /// <reference lib="webworker" />
 /// <reference types="@sveltejs/kit" />
 
-import { build, files, version } from '$service-worker';
+import { immutable, assets } from '$app/manifest';
+import { version } from '$app/env';
+import { asset, resolve } from '$app/paths';
 
 const self = globalThis.self as unknown as ServiceWorkerGlobalScope;
 
 const CACHE = `cache-${version}`;
-const ASSETS = [...build, ...files];
+const ASSETS = [
+	...immutable.map(({ path }) => `${resolve('')}${path}`),
+	...assets.map(({ path }) => asset(path))
+];
 
 self.addEventListener('install', (event) => {
 	console.log('[Service Worker] Install event');

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { HTMLButtonAttributes } from 'svelte/elements';
-	import { buttonVariant, type ButtonVariantProps } from '$lib/components/styles/button-variant';
+	import { buttonVariant, type ButtonVariantProps } from '#lib/components/styles/button-variant.ts';
 
 	type Props = HTMLButtonAttributes & ButtonVariantProps;
 

@@ -1,5 +1,5 @@
-import type { Database } from '$lib/server/db/drizzle';
-import * as table from '$lib/server/db/schemas';
+import type { Database } from '#lib/server/db/drizzle.ts';
+import * as table from '#lib/server/db/schemas/index.ts';
 import { eq } from 'drizzle-orm';
 
 export class PushSubscriptionService {

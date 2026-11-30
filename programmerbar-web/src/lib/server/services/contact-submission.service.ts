@@ -1,5 +1,5 @@
-import type { Database } from '$lib/server/db/drizzle';
-import { contactSubmissions, type ContactSubmissionInsert } from '$lib/server/db/schemas';
+import type { Database } from '#lib/server/db/drizzle.ts';
+import { contactSubmissions, type ContactSubmissionInsert } from '#lib/server/db/schemas/index.ts';
 import { nanoid } from 'nanoid';
 import { desc } from 'drizzle-orm';
 

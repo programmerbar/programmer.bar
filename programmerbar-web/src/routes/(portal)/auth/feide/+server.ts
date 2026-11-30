@@ -1,4 +1,4 @@
-import { COOKIE_NAME_FEIDE_OAUTH_STATE } from '$lib/constants';
+import { COOKIE_NAME_FEIDE_OAUTH_STATE } from '#lib/constants.ts';
 import { generateState } from 'arctic';
 import type { RequestHandler } from './$types';
 

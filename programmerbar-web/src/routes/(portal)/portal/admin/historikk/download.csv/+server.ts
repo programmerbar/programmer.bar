@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { claimedCredits } from '$lib/server/db/schemas';
-import { parseDateTimeLocal } from '$lib/utils/date';
+import { claimedCredits } from '#lib/server/db/schemas/index.ts';
+import { parseDateTimeLocal } from '#lib/utils/date.ts';
 import { and, gte, lte } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
 

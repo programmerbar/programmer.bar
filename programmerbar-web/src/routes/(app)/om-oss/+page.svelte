@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { echoUrlFor } from '$lib/api/sanity/echo-cms';
-	import SEO from '$lib/components/SEO.svelte';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import { echoUrlFor } from '#lib/api/sanity/echo-cms.ts';
+	import SEO from '#lib/components/SEO.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 
 	const { data } = $props();
 	const programmerbar = $derived(data.programmerbar);

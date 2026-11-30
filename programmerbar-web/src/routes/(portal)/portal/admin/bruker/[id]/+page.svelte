@@ -1,12 +1,12 @@
 <script lang="ts">
-	import UserBadge from '$lib/components/portal/UserBadge.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
-	import TrainingChecklist from '$lib/components/portal/Training.svelte';
-	import AddBeersModal from '$lib/components/portal/AddBeersModal.svelte';
-	import type { User } from '$lib/server/db/schemas/index.js';
-	import { initials, mailto } from '$lib/utils/strings.js';
+	import UserBadge from '#lib/components/portal/UserBadge.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
+	import TrainingChecklist from '#lib/components/portal/Training.svelte';
+	import AddBeersModal from '#lib/components/portal/AddBeersModal.svelte';
+	import type { User } from '#lib/server/db/schemas/index.js';
+	import { initials, mailto } from '#lib/utils/strings.js';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
@@ -20,7 +20,7 @@
 		CircleCheck,
 		Trash2
 	} from '@lucide/svelte';
-	import Input from '$lib/components/ui/Input.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
 
 	let { data } = $props();
 	let user = $state(data.user as User);
@@ -200,15 +200,15 @@
 				<div class="space-y-4 p-6">
 					<div class="flex justify-between">
 						<span class="text-sm text-gray-600 dark:text-gray-300">Antall ganger stått (sem)</span>
-						<span class="text-sm font-semibold text-gray-900 dark:text-gray-100"
-							>{data.timesVolunteered || 0}</span
-						>
+						<span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
+							{data.timesVolunteered || 0}
+						</span>
 					</div>
 					<div class="flex justify-between">
 						<span class="text-sm text-gray-600 dark:text-gray-300">Antall Bonger</span>
-						<span class="text-sm font-semibold text-gray-900 dark:text-gray-100"
-							>{data.unclaimedBeers || 0}</span
-						>
+						<span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
+							{data.unclaimedBeers || 0}
+						</span>
 					</div>
 					<div class="flex justify-between">
 						<span class="text-sm text-gray-600 dark:text-gray-300">Kommende arrangement</span>
@@ -307,7 +307,7 @@
 							deleteConfirmName = '';
 							showToast((result.data as { message: string }).message);
 							setTimeout(() => {
-								goto(resolve('/portal/admin'));
+								goto(resolve('portal/admin'));
 							}, 2000);
 						} else {
 							console.error('Failed to delete user');

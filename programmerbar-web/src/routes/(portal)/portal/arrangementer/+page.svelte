@@ -1,13 +1,13 @@
 <script lang="ts">
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Pill from '$lib/components/ui/Pill.svelte';
-	import { formatDate } from '$lib/utils/date';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Pill from '#lib/components/ui/Pill.svelte';
+	import { formatDate } from '#lib/utils/date.ts';
 	import { SquarePen, Calendar, Users } from '@lucide/svelte';
-	import { getUser } from '$lib/states/user.svelte';
+	import { getUser } from '#lib/states/user.svelte.ts';
 	import { resolve } from '$app/paths';
-	import type { Event, Shift } from '$lib/server/db/schemas';
+	import type { Event, Shift } from '#lib/server/db/schemas/index.ts';
 
 	type EventWithShifts = Event & {
 		shifts: Array<Shift>;
@@ -80,7 +80,7 @@
 	<div class="flex items-center justify-between">
 		<Heading>Arrangementer</Heading>
 		{#if user.current?.role === 'board'}
-			<a href={resolve('/portal/arrangementer/ny')}>
+			<a href={resolve('portal/arrangementer/ny')}>
 				<Button intent="primary">Nytt arrangement</Button>
 			</a>
 		{/if}

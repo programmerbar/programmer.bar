@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getUserPresentation } from '$lib/utils/user-presentation';
-	import logo from '$lib/assets/programmerbar-modern.svg';
+	import { getUserPresentation } from '#lib/utils/user-presentation.ts';
+	import logo from '#lib/assets/programmerbar-modern.svg';
 	import {
 		House,
 		Calendar,
@@ -17,13 +17,13 @@
 		Sun
 	} from '@lucide/svelte';
 	import { page } from '$app/state';
-	import { getThemeContext } from '$lib/states/theme.svelte';
+	import { getThemeContext } from '#lib/states/theme.svelte.ts';
 	import { resolve } from '$app/paths';
-	import type { Notification as DbNotification } from '$lib/server/db/schemas';
-	import { cn } from '$lib/utils/cn';
+	import type { Notification as DbNotification } from '#lib/server/db/schemas/index.ts';
+	import { cn } from '#lib/utils/cn.ts';
 	import { onNavigate } from '$app/navigation';
 	import type { RouteId } from '$app/types';
-	import { getUser } from '$lib/states/user.svelte';
+	import { getUser } from '#lib/states/user.svelte.ts';
 
 	type NavRoute = {
 		name: string;
@@ -45,12 +45,12 @@
 
 	// Main portal navigation items
 	const portalRoutes = [
-		{ name: 'Når jeg ikke kan stå', routeId: '/(portal)/portal/fravaer', icon: Calendar },
 		{
-			name: 'Hjem',
-			routeId: '/(portal)/portal',
-			icon: House
+			name: 'Når jeg ikke kan stå',
+			routeId: '/(portal)/portal/fravaer',
+			icon: Calendar
 		},
+		{ name: 'Hjem', routeId: '/(portal)/portal', icon: House },
 		{
 			name: 'Arrangementer',
 			routeId: '/(portal)/portal/arrangementer',
@@ -72,7 +72,12 @@
 	const adminRoutes = $derived(
 		user.current?.role === 'board'
 			? ([
-					{ name: 'Vaktoversikt', routeId: '/(portal)/portal/admin/vaktoversikt', icon: Users },
+					{
+						name: 'Vaktoversikt',
+						routeId: '/(portal)/portal/admin/vaktoversikt',
+						icon: Users
+					},
+
 					{
 						name: 'Status',
 						routeId: '/(portal)/portal/status',
@@ -117,7 +122,9 @@
 		}
 	};
 
-	onNavigate(() => {
+	onNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		if (isMobile) {
 			isSidebarOpen = false;
 		}
@@ -326,7 +333,7 @@
 				</button>
 
 				<a
-					href={resolve('/')}
+					href={resolve('')}
 					class="hover:bg-portal-hover flex flex-1 items-center justify-start gap-2 rounded-lg px-3 py-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
 					title="Hjem"
 				>

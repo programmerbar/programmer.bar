@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PortalSidebar from '$lib/components/portal/PortalSidebar.svelte';
+	import PortalSidebar from '#lib/components/portal/PortalSidebar.svelte';
 
 	let { data, children } = $props();
 </script>
@@ -21,8 +21,10 @@
 			<p class="text-sm text-gray-600 dark:text-gray-400">
 				Har du problemer med siden? Ta kontakt med <a
 					href="mailto:web@programmerbar.no"
-					class="text-primary hover:underline">web@programmerbar.no</a
+					class="text-primary hover:underline"
 				>
+					web@programmerbar.no
+				</a>
 			</p>
 		</footer>
 	</div>

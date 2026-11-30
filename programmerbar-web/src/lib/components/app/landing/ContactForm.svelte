@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { toast } from 'svelte-sonner';
 	import { createContactSubmissionAction } from '../../../../routes/(app)/common.remote';
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 	import { Turnstile } from 'svelte-turnstile';
-	import { PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY } from '$env/static/public';
-	import { getThemeContext } from '$lib/states/theme.svelte';
+	import { PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY } from '$app/env/public';
+	import { getThemeContext } from '#lib/states/theme.svelte.ts';
 
 	let turnstileToken = $state('');
 

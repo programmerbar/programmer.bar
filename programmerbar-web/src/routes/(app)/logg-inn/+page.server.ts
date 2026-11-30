@@ -1,5 +1,5 @@
-import { dev } from '$app/environment';
-import type { UserInsert } from '$lib/server/db/schemas';
+import { dev } from '$app/env';
+import type { UserInsert } from '#lib/server/db/schemas/index.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 import { z } from 'zod';

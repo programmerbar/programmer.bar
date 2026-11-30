@@ -4,7 +4,7 @@ import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 
 const worker = ts.transpileModule(
-	readFileSync(new URL('../service-worker.ts', import.meta.url), 'utf8'),
+	readFileSync(new URL('../service-worker/index.ts', import.meta.url), 'utf8'),
 	{ compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ESNext } }
 ).outputText;
 
@@ -19,8 +19,10 @@ function setup() {
 	runInNewContext(worker, {
 		exports: {},
 		require: () => ({
-			build: ['/_app/immutable/app.js'],
-			files: ['/favicon.ico'],
+			immutable: [{ path: '_app/immutable/app.js' }],
+			assets: [{ path: 'favicon.ico' }],
+			resolve: (path: string) => `/${path}`,
+			asset: (path: string) => `/${path}`,
 			version: 'test'
 		}),
 		self: {

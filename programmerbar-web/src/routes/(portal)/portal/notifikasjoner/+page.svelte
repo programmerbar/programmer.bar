@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 	import { Bell, Check, CheckCheck, BellOff } from '@lucide/svelte';
 	import { archiveAllNotificationsAction, archiveNotificationAction } from './data.remote';
 
@@ -56,6 +56,7 @@
 			class="bg-portal-card divide-portal-border border-portal-border divide-y overflow-hidden rounded-lg border"
 		>
 			{#each data.notifications as notification (notification.id)}
+				{@const archiveForm = archiveNotificationAction.for(notification.id)}
 				<div class="hover:bg-portal-hover p-4 transition-colors">
 					<div class="flex items-start justify-between gap-4">
 						<div class="min-w-0 flex-1">
@@ -76,10 +77,8 @@
 							</div>
 						</div>
 
-						<form {...archiveNotificationAction.for(notification.id)} class="shrink-0">
-							<input
-								{...archiveNotificationAction.fields.notificationId.as('hidden', notification.id)}
-							/>
+						<form {...archiveForm} class="shrink-0">
+							<input {...archiveForm.fields.notificationId.as('hidden', notification.id)} />
 							<Button
 								type="submit"
 								size="square"

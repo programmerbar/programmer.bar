@@ -1,4 +1,4 @@
-import { isTrainingComplete } from '$lib/utils/training';
+import { isTrainingComplete } from '#lib/utils/training.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';

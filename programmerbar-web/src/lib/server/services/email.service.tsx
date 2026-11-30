@@ -1,13 +1,13 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import {
 	InvitationEmail,
 	NewShiftEmail,
 	ShiftCancelledEmail,
 	VoulenteerRequestEmail
 } from '@programmerbar/email-templates';
-import { formatDate, normalDate } from '$lib/utils/date';
+import { formatDate, normalDate } from '#lib/utils/date.ts';
 import { render } from '@react-email/render';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 const FROM_EMAIL = 'ikkesvar@programmer.bar';
 

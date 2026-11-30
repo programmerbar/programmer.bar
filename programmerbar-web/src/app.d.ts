@@ -6,48 +6,43 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			// DB client
-			db: import('$lib/server/db/drizzle').Database;
+			db: import('#lib/server/db/drizzle.ts').Database;
 
 			// Auth service
-			auth: import('$lib/server/auth/lucia').Auth;
+			auth: import('#lib/server/auth/lucia.ts').Auth;
 
 			// Auth
 			user: import('lucia').User | null;
 			session: import('lucia').Session | null;
 
 			// Auth providers
-			feideProvider: import('$lib/server/auth/feide').FeideProvider;
+			feideProvider: import('#lib/server/auth/feide.ts').FeideProvider;
 
 			// Serivces
-			boardHistoryService: import('$lib/server/services/board-history.service').BoardHistoryService;
-			emailService: import('$lib/server/services/email.service').EmailService;
-			statusService: import('$lib/server/services/status.service').StatusService;
-			rateLimitService: import('$lib/server/services/rate-limit.service').RateLimitService;
-			magicLinkService: import('$lib/server/services/magic-link.service').MagicLinkService;
-			invitationService: import('$lib/server/services/invitation.service').InvitationService;
-			eventService: import('$lib/server/services/event.service').EventService;
-			userService: import('$lib/server/services/user.service').UserService;
-			shiftService: import('$lib/server/services/shift.service').ShiftService;
-			beerService: import('$lib/server/services/beer.service').BeerService;
-			banService: import('$lib/server/services/ban.service').BanService;
-			notificationService: import('$lib/server/services/notification.service').NotificationService;
-			contactSubmissionService: import('$lib/server/services/contact-submission.service').ContactSubmissionService;
-			producerService: import('$lib/server/services/producer.service').ProducerService;
-			productTypeService: import('$lib/server/services/product-type.service').ProductTypeService;
-			productService: import('$lib/server/services/product.service').ProductService;
-			imageService: import('$lib/server/services/image.service').ImageService;
-			referralService: import('$lib/server/services/referral.service').ReferralService;
-			pendingApplicationService: import('$lib/server/services/pending-application.service').PendingApplicationService;
-			pushSubscriptionService: import('$lib/server/services/push-subscription.service').PushSubscriptionService;
-			pushNotificationService?: import('$lib/server/services/push-notification.service').PushNotificationService;
+			boardHistoryService: import('#lib/server/services/board-history.service.ts').BoardHistoryService;
+			emailService: import('#lib/server/services/email.service').EmailService;
+			statusService: import('#lib/server/services/status.service.ts').StatusService;
+			rateLimitService: import('#lib/server/services/rate-limit.service.ts').RateLimitService;
+			magicLinkService: import('#lib/server/services/magic-link.service.ts').MagicLinkService;
+			invitationService: import('#lib/server/services/invitation.service.ts').InvitationService;
+			eventService: import('#lib/server/services/event.service.ts').EventService;
+			userService: import('#lib/server/services/user.service.ts').UserService;
+			shiftService: import('#lib/server/services/shift.service.ts').ShiftService;
+			beerService: import('#lib/server/services/beer.service.ts').BeerService;
+			banService: import('#lib/server/services/ban.service.ts').BanService;
+			notificationService: import('#lib/server/services/notification.service.ts').NotificationService;
+			contactSubmissionService: import('#lib/server/services/contact-submission.service.ts').ContactSubmissionService;
+			producerService: import('#lib/server/services/producer.service.ts').ProducerService;
+			productTypeService: import('#lib/server/services/product-type.service.ts').ProductTypeService;
+			productService: import('#lib/server/services/product.service.ts').ProductService;
+			imageService: import('#lib/server/services/image.service.ts').ImageService;
+			referralService: import('#lib/server/services/referral.service.ts').ReferralService;
+			pendingApplicationService: import('#lib/server/services/pending-application.service.ts').PendingApplicationService;
+			pushSubscriptionService: import('#lib/server/services/push-subscription.service.ts').PushSubscriptionService;
+			pushNotificationService?: import('#lib/server/services/push-notification.service.ts').PushNotificationService;
 		}
 		// interface PageData {}
 		// interface PageState {}
-		interface Platform {
-			env: Env;
-			cf: CfProperties;
-			ctx: ExecutionContext;
-		}
 	}
 }
 

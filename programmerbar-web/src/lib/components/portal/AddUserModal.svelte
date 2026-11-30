@@ -4,8 +4,8 @@
 	import Button from '../ui/Button.svelte';
 	import Input from '../ui/Input.svelte';
 	import { toast } from 'svelte-sonner';
-	import { sendInvitationEmail } from '$lib/api/remotes/invitations.remote';
-	import { getThemeContext } from '$lib/states/theme.svelte';
+	import { sendInvitationEmail } from '#lib/api/remotes/invitations.remote.ts';
+	import { getThemeContext } from '#lib/states/theme.svelte.ts';
 
 	let open = $state(false);
 	let email = $state('');
@@ -38,21 +38,23 @@
 			>
 				<Dialog.Title
 					class="flex w-full items-center justify-center text-lg font-medium dark:text-gray-100"
-					>Send invitasjon</Dialog.Title
 				>
+					Send invitasjon
+				</Dialog.Title>
 				<Separator.Root class="bg-muted dark:bg-portal-border -mx-5 mt-5 mb-6 block h-px" />
 				<Dialog.Description class="text-sm dark:text-gray-300">
 					Send en invitasjon til brukeren for å gi tilgang til portalen. Du kan bare invitere
 					brukere med feide-konto. E-posten skal være i formatet: navn@student.uib.no. Du kan se det
 					på profil-siden på
-					<a class="underline hover:no-underline dark:text-blue-400" href="https://echo.uib.no"
-						>echo.uib.no</a
-					>.
+					<a class="underline hover:no-underline dark:text-blue-400" href="https://echo.uib.no">
+						echo.uib.no
+					</a>.
 				</Dialog.Description>
 
 				<div class="flex flex-col items-start gap-1 pt-7 pb-11">
-					<Label.Root for="apiKey" class="text-sm font-medium dark:text-gray-200">E-post</Label.Root
-					>
+					<Label.Root for="apiKey" class="text-sm font-medium dark:text-gray-200">
+						E-post
+					</Label.Root>
 					<div class="relative w-full">
 						<Input
 							placeholder="prog.bar@student.uib.no"

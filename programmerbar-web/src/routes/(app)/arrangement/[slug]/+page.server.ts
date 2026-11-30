@@ -1,7 +1,11 @@
-import { getEventBySlug, getRepeatingEventBySlug, type Happening } from '$lib/api/sanity/echo-cms';
+import {
+	getEventBySlug,
+	getRepeatingEventBySlug,
+	type Happening
+} from '#lib/api/sanity/echo-cms.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getNextOccurrence } from '$lib/utils/events';
+import { getNextOccurrence } from '#lib/utils/events.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const event = await getEventBySlug(params.slug);

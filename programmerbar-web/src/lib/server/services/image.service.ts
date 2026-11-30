@@ -1,5 +1,5 @@
-import type { Database } from '$lib/server/db/drizzle';
-import { images } from '$lib/server/db/schemas';
+import type { Database } from '#lib/server/db/drizzle.ts';
+import { images } from '#lib/server/db/schemas/index.ts';
 import { nanoid } from 'nanoid';
 
 export class ImageService {

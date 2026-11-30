@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CLIWindow from '$lib/components/app/CLIWindow.svelte';
+	import CLIWindow from '#lib/components/app/CLIWindow.svelte';
 </script>
 
 <CLIWindow title="find programmerbar" class="min-h-[400px] lg:h-full lg:min-h-0">

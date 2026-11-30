@@ -2,7 +2,7 @@ import {
 	COOKIE_NAME_FEIDE_OAUTH_STATE,
 	COOKIE_NAME_FROM,
 	COOKIE_VALUE_BLI_FRIVILLIG
-} from '$lib/constants';
+} from '#lib/constants.ts';
 import { generateState } from 'arctic';
 import type { RequestHandler } from './$types';
 

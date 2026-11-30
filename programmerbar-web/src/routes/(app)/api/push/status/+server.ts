@@ -1,4 +1,4 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {
@@ -9,7 +9,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 	try {
 		const subscriptions = await locals.pushSubscriptionService.getByUserId(locals.user.id);
 
-		return json({
+		return Response.json({
 			subscribed: subscriptions.length > 0,
 			subscriptionCount: subscriptions.length,
 			subscriptions: subscriptions.map((sub) => ({

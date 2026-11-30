@@ -1,5 +1,5 @@
-import { type Database } from '$lib/server/db/drizzle';
-import { producers, type Producer, type ProducerInsert } from '$lib/server/db/schemas';
+import { type Database } from '#lib/server/db/drizzle.ts';
+import { producers, type Producer, type ProducerInsert } from '#lib/server/db/schemas/index.ts';
 import { eq } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 

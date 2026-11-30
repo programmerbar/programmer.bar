@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
 	import { RotateCcwClock, ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { SvelteSet, SvelteURLSearchParams } from 'svelte/reactivity';
 
@@ -135,9 +135,9 @@
 				class="grid w-full gap-4 sm:grid-cols-2 lg:flex lg:flex-1 lg:flex-wrap lg:items-end"
 			>
 				<div class="flex flex-col gap-2">
-					<label for="startDate" class="text-sm font-medium text-gray-700 dark:text-gray-200"
-						>Fra</label
-					>
+					<label for="startDate" class="text-sm font-medium text-gray-700 dark:text-gray-200">
+						Fra
+					</label>
 					<input
 						id="startDate"
 						type="datetime-local"
@@ -147,9 +147,9 @@
 					/>
 				</div>
 				<div class="flex flex-col gap-2">
-					<label for="endDate" class="text-sm font-medium text-gray-700 dark:text-gray-200"
-						>Til</label
-					>
+					<label for="endDate" class="text-sm font-medium text-gray-700 dark:text-gray-200">
+						Til
+					</label>
 					<input
 						id="endDate"
 						type="datetime-local"
@@ -224,7 +224,7 @@
 							intent="outline"
 							size="sm"
 							class="gap-1"
-							data-sveltekit-noscroll
+							data-sveltekit-reset="false"
 						>
 							<ChevronLeft class="h-4 w-4" />
 							Forrige
@@ -252,7 +252,7 @@
 								href={buildQuery({ page: item.value })}
 								intent="outline"
 								size="sm"
-								data-sveltekit-noscroll
+								data-sveltekit-reset="false"
 							>
 								{item.value}
 							</ButtonLink>
@@ -265,7 +265,7 @@
 							intent="outline"
 							size="sm"
 							class="gap-1"
-							data-sveltekit-noscroll
+							data-sveltekit-reset="false"
 						>
 							Neste
 							<ChevronRight class="h-4 w-4" />

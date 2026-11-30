@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getThemeContext } from '$lib/states/theme.svelte';
+	import { getThemeContext } from '#lib/states/theme.svelte.ts';
 	import type { Snippet } from 'svelte';
 
 	type Props = {

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import ButtonLink from '$lib/components/ui/ButtonLink.svelte';
-	import Heading from '$lib/components/ui/Heading.svelte';
-	import Chip from '$lib/components/ui/Chip.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import ButtonLink from '#lib/components/ui/ButtonLink.svelte';
+	import Heading from '#lib/components/ui/Heading.svelte';
+	import Chip from '#lib/components/ui/Chip.svelte';
 	import { Plus, Trash2, Package, SquarePen } from '@lucide/svelte';
 
 	let { data } = $props();

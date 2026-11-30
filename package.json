@@ -21,7 +21,7 @@
     "update-all": "pnpm -r update --latest -i"
   },
   "devDependencies": {
-    "turbo": "2.10.8",
+    "turbo": "2.11.13",
     "typescript": "6.0.3"
   }
 }

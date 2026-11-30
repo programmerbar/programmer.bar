@@ -23,8 +23,8 @@
     "@sanity/icons": "5.4.0",
     "@sanity/vision": "6.24.0",
     "groq": "6.24.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "sanity": "6.24.0",
     "sanity-plugin-markdown": "9.0.19",
     "sanity-plugin-media": "6.6.4",
@@ -32,9 +32,9 @@
   },
   "devDependencies": {
     "@types/react": "19.3.0",
-    "eslint": "10.8.0",
-    "prettier": "3.9.6",
+    "eslint": "10.15.0",
+    "prettier": "3.10.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.66.0"
+    "typescript-eslint": "8.74.0"
   }
 }

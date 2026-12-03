@@ -40,7 +40,7 @@
 
 			<form use:enhance method="post" class="flex flex-col gap-2">
 				<label for="email" class="text-foreground-muted font-mono text-sm">
-					E-post{#if data.devLogins.length > 0}
+					E-post {#if data.devLogins.length > 0}
 						eller utviklerbruker{/if}
 				</label>
 				<input

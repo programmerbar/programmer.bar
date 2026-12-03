@@ -10,7 +10,7 @@
 
    ```bash
    corepack enable
-   corepack prepare pnpm@latest --activate
+   corepack install
    ```
 
 1. Fill in env-variables
@@ -39,7 +39,7 @@
     pnpm dev
    ```
 
-- Website will run on <http://localhost:5173>
+- Website will run on <https://localhost:5173>
 - Sanity will run on <http://localhost:3333>
 
 ## Documentation

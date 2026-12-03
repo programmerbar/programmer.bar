@@ -21,7 +21,7 @@ This is a **Turborepo** monorepo with three workspaces:
 ```bash
 pnpm install              # Install all dependencies
 pnpm dev                  # Start all workspaces in dev mode
-                         # - Web: http://localhost:5173
+                         # - Web: https://localhost:5173
                          # - Sanity: http://localhost:3333
 ```
 
@@ -90,7 +90,7 @@ pnpm deploy              # Deploy Sanity Studio
 
 **Frontend & Backend** (Same SvelteKit app):
 
-- SvelteKit 2.57 with Vite 8
+- SvelteKit 3.4 with Vite 8
 - Cloudflare Workers (via @sveltejs/adapter-cloudflare)
 - Tailwind CSS 4.2 + Bits UI component library
 - Svelte 5.55 (Runes syntax)
@@ -290,13 +290,18 @@ await event.locals.emailService.sendEmail({
 
 ### Cloudflare Bindings
 
-Access Cloudflare resources via `event.platform?.env`:
+Access Cloudflare bindings from the `cloudflare:workers` module in server code:
 
 ```typescript
-event.platform.env.DB; // D1 database
-event.platform.env.BUCKET; // R2 bucket (images)
-event.platform.env.STATUS_KV; // KV namespace (caching)
-event.platform.env.FEIDE_CLIENT_ID; // OAuth credentials
+import { env, waitUntil } from 'cloudflare:workers';
+
+env.DB; // D1 database
+env.BUCKET; // R2 bucket (images)
+env.STATUS_KV; // KV namespace (caching)
+env.FEIDE_CLIENT_ID; // OAuth credentials
+
+// Keep background work alive after the response.
+waitUntil(someAsyncTask());
 ```
 
 **Configuration**: `programmerbar-web/wrangler.jsonc`
@@ -404,7 +409,7 @@ pnpm test:e2e -- tests/your-test.spec.ts
 | Feide OAuth            | `src/lib/server/auth/feide.ts`                |
 | Zod validators         | `src/lib/validators.ts`                       |
 | Sanity integration     | `src/lib/api/sanity/`                         |
-| Email templates        | `../programmerbar-email-templates/templates/` |
+| Email templates        | `../programmerbar-email-templates/emails/`    |
 | Cloudflare config      | `wrangler.jsonc`                              |
 | Drizzle config         | `drizzle.config.ts`                           |
 

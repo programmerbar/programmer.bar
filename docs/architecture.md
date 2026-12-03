@@ -70,8 +70,8 @@ application for each request.
 
 ## Authentication and permissions
 
-The app uses Feide for login and Lucia for sessions. After login, the session is stored in the D1
-database and its ID is stored in a browser cookie.
+The app supports Feide and email magic links for login, and uses Lucia for sessions. After login, the
+session is stored in the D1 database and its ID is stored in a browser cookie.
 
 There are two user roles:
 
@@ -100,4 +100,3 @@ The local D1 database is a SQLite database that can be found in
 SQLite database can be opned with a normal SQLite client. For example macOS ships with the `sqlite3`
 tool which could be useful to use to inspect the data in the database. You could also use a GUI tool
 like TablePlus (costs money).
-

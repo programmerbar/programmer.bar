@@ -34,3 +34,5 @@ VoulenteerRequestEmail.PreviewProps = {
 	name: "Ola Nordmann",
 	email: "ola.nordmann@uib.no"
 } as VoulenteerEmailSchemaType;
+
+export default VoulenteerRequestEmail;

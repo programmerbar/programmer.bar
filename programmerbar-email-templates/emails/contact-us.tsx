@@ -31,3 +31,5 @@ ContactUsEmail.PreviewProps = {
 	email: "ola.nordmann@echo.uib.no",
 	message: "Hei, jeg vil gjerne ha kontakt med dere."
 } as ContactUsEmailSchemaType;
+
+export default ContactUsEmail;

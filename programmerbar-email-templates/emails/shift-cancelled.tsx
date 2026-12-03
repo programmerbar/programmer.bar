@@ -48,3 +48,5 @@ ShiftCancelledEmail.PreviewProps = {
 		email: "ola.nordmann@example.com"
 	}
 } as ShiftCancelledEmailSchemaType;
+
+export default ShiftCancelledEmail;

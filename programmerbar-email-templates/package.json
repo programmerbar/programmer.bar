@@ -3,7 +3,7 @@
 	"version": "0.0.1",
 	"private": true,
 	"exports": {
-		".": "./emails/index.ts"
+		".": "./index.ts"
 	},
 	"scripts": {
 		"build": "email build",
@@ -11,8 +11,8 @@
 		"export": "email export",
 		"lint": "eslint emails --ext .ts,.tsx",
 		"lint:fix": "eslint emails --ext .ts,.tsx --fix",
-		"format": "prettier --write emails/**/*.{ts,tsx}",
-		"format:check": "prettier --check emails/**/*.{ts,tsx}"
+		"format": "prettier --write emails/**/*.tsx",
+		"format:check": "prettier --check emails/**/*.tsx"
 	},
 	"dependencies": {
 		"@react-email/components": "1.0.12",

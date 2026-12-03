@@ -41,3 +41,5 @@ export function InvitationEmail({ email }: InvitationEmailSchemaType) {
 InvitationEmail.PreviewProps = {
 	email: "ola.nordmann@echo.uib.no"
 } as InvitationEmailSchemaType;
+
+export default InvitationEmail;

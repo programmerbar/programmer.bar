@@ -56,8 +56,11 @@ export function NewShiftEmail({ shift, user }: NewShiftEmailSchemaType) {
 
 NewShiftEmail.PreviewProps = {
 	shift: {
-		startAt: new Date().toISOString(),
-		endAt: new Date(Date.now() + 3600000).toISOString(),
+		id: "preview-shift",
+		startAt: "2027-01-01T17:00:00.000Z",
+		endAt: "2027-01-01T18:00:00.000Z",
+		startAtFormatted: "1. januar 2027 kl. 18:00",
+		endAtFormatted: "1. januar 2027 kl. 19:00",
 		summary: "Vakt for programmerbar fredagsåpent",
 		description: "Programmerbar."
 	},
@@ -66,3 +69,5 @@ NewShiftEmail.PreviewProps = {
 		email: "ola.nordmann@example.com"
 	}
 } as NewShiftEmailSchemaType;
+
+export default NewShiftEmail;

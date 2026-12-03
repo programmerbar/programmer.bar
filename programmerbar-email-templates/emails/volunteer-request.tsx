@@ -1,14 +1,14 @@
 import { Body, Container, Head, Html, Text, Tailwind, Heading } from "@react-email/components";
 import { z } from "zod";
 
-export const VoulenteerRequestEmailSchema = z.object({
+export const VolunteerRequestEmailSchema = z.object({
 	email: z.email("Invalid email address"),
 	name: z.string().min(1, "Name is required")
 });
 
-export type VoulenteerEmailSchemaType = z.infer<typeof VoulenteerRequestEmailSchema>;
+export type VolunteerEmailSchemaType = z.infer<typeof VolunteerRequestEmailSchema>;
 
-export function VoulenteerRequestEmail({ email, name }: VoulenteerEmailSchemaType) {
+export function VolunteerRequestEmail({ email, name }: VolunteerEmailSchemaType) {
 	return (
 		<Html>
 			<Head />
@@ -29,10 +29,9 @@ export function VoulenteerRequestEmail({ email, name }: VoulenteerEmailSchemaTyp
 		</Html>
 	);
 }
-
-VoulenteerRequestEmail.PreviewProps = {
+VolunteerRequestEmail.PreviewProps = {
 	name: "Ola Nordmann",
 	email: "ola.nordmann@uib.no"
-} as VoulenteerEmailSchemaType;
+} as VolunteerEmailSchemaType;
 
-export default VoulenteerRequestEmail;
+export default VolunteerRequestEmail;

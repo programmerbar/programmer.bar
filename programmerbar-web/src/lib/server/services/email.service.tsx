@@ -3,7 +3,7 @@ import {
 	InvitationEmail,
 	NewShiftEmail,
 	ShiftCancelledEmail,
-	VoulenteerRequestEmail
+	VolunteerRequestEmail
 } from '@programmerbar/email-templates';
 import { formatDate, normalDate } from '#lib/utils/date.ts';
 import { render } from '@react-email/render';
@@ -183,7 +183,7 @@ export class EmailService {
 			from: FROM_EMAIL,
 			subject: 'Ny frivillig-søknad',
 			to: ['frivilligansvarlig@programmerbar.no'],
-			html: await render(<VoulenteerRequestEmail name={data.name} email={data.email} />)
+			html: await render(<VolunteerRequestEmail name={data.name} email={data.email} />)
 		});
 	}
 

@@ -156,13 +156,7 @@ export class EventService {
 			orderBy: (row, { asc }) => [asc(row.date)],
 			with: {
 				shifts: {
-					with: {
-						members: {
-							with: {
-								user: true
-							}
-						}
-					}
+					columns: { startAt: true, endAt: true }
 				}
 			},
 			where: (events, { gte }) => gte(events.date, new Date())
@@ -176,13 +170,7 @@ export class EventService {
 			orderBy: (row, { desc }) => [desc(row.date)],
 			with: {
 				shifts: {
-					with: {
-						members: {
-							with: {
-								user: true
-							}
-						}
-					}
+					columns: { startAt: true, endAt: true }
 				}
 			},
 			where: (events, { lt }) => lt(events.date, new Date())

@@ -10,7 +10,7 @@
 	import type { Event, Shift } from '#lib/server/db/schemas/index.ts';
 
 	type EventWithShifts = Event & {
-		shifts: Array<Shift>;
+		shifts: Array<Pick<Shift, 'startAt' | 'endAt'>>;
 	};
 
 	const { data } = $props();

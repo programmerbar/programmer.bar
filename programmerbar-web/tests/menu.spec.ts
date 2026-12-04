@@ -1,7 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { setupTestEnvironment } from './setup/test-helpers';
 
 test.describe('Menu Page Filters', () => {
+	const productItems = (page: Page) => page.getByTestId('product-list').locator(':scope > li');
+
 	test.beforeEach(async ({ page }) => {
 		await setupTestEnvironment(page, { mockSanity: true });
 		await page.goto('/meny');
@@ -198,11 +200,11 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Get first product name
-		const firstProduct = page.locator('li').first();
+		const firstProduct = productItems(page).first();
 		const firstName = await firstProduct.textContent();
 
 		// Get second product name
-		const secondProduct = page.locator('li').nth(1);
+		const secondProduct = productItems(page).nth(1);
 		const secondName = await secondProduct.textContent();
 
 		// Verify alphabetical order
@@ -217,11 +219,11 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Wait for products to be visible
-		await page.waitForSelector('li', { timeout: 5000 });
+		await expect(productItems(page).first()).toBeVisible();
 
 		// Get first and second products
-		const firstProduct = page.locator('li').first();
-		const secondProduct = page.locator('li').nth(1);
+		const firstProduct = productItems(page).first();
+		const secondProduct = productItems(page).nth(1);
 
 		// Extract prices from product text (format: "79 kr" or "Gratis")
 		// Try multiple selectors to find the price
@@ -259,11 +261,11 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Wait for products to be visible
-		await page.waitForSelector('li', { timeout: 5000 });
+		await expect(productItems(page).first()).toBeVisible();
 
 		// Get first and second products
-		const firstProduct = page.locator('li').first();
-		const secondProduct = page.locator('li').nth(1);
+		const firstProduct = productItems(page).first();
+		const secondProduct = productItems(page).nth(1);
 
 		// Extract prices from product text
 		const firstPriceText = await firstProduct
@@ -300,8 +302,8 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Verify products are visible and sorted
-		const firstProduct = page.locator('li').first();
-		const secondProduct = page.locator('li').nth(1);
+		const firstProduct = productItems(page).first();
+		const secondProduct = productItems(page).nth(1);
 		await expect(firstProduct).toBeVisible();
 		await expect(secondProduct).toBeVisible();
 	});
@@ -312,8 +314,8 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Verify products are visible and sorted
-		const firstProduct = page.locator('li').first();
-		const secondProduct = page.locator('li').nth(1);
+		const firstProduct = productItems(page).first();
+		const secondProduct = productItems(page).nth(1);
 		await expect(firstProduct).toBeVisible();
 		await expect(secondProduct).toBeVisible();
 	});
@@ -324,8 +326,8 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Verify products are visible and sorted
-		const firstProduct = page.locator('li').first();
-		const secondProduct = page.locator('li').nth(1);
+		const firstProduct = productItems(page).first();
+		const secondProduct = productItems(page).nth(1);
 		await expect(firstProduct).toBeVisible();
 		await expect(secondProduct).toBeVisible();
 	});
@@ -336,8 +338,8 @@ test.describe('Menu Page Filters', () => {
 		await page.waitForTimeout(300);
 
 		// Verify products are visible and sorted
-		const firstProduct = page.locator('li').first();
-		const secondProduct = page.locator('li').nth(1);
+		const firstProduct = productItems(page).first();
+		const secondProduct = productItems(page).nth(1);
 		await expect(firstProduct).toBeVisible();
 		await expect(secondProduct).toBeVisible();
 	});

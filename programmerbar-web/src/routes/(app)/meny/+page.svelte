@@ -38,7 +38,10 @@
 				</p>
 			</div>
 
-			<ul class="grid w-full grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+			<ul
+				data-testid="product-list"
+				class="grid w-full grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3"
+			>
 				{#each filteredProducts as product (product._id)}
 					<li>
 						<ProductPreview {product} {filter} />

@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, index, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { nanoid } from 'nanoid';
 import { relations, type InferSelectModel, type InferInsertModel } from 'drizzle-orm';
 import { shifts } from './shifts';
@@ -12,7 +12,7 @@ export const events = sqliteTable(
 		slug: text(),
 		date: integer({ mode: 'timestamp' }).notNull()
 	},
-	(t) => [uniqueIndex('event_slug_idx').on(t.slug)]
+	(t) => [uniqueIndex('event_slug_idx').on(t.slug), index('event_date_idx').on(t.date)]
 );
 
 export const eventsRelations = relations(events, ({ many }) => ({

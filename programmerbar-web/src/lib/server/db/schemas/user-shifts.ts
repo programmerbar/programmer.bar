@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, index, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { relations, type InferSelectModel, type InferInsertModel } from 'drizzle-orm';
 import { shifts } from './shifts';
 import { users } from './users';
@@ -25,7 +25,10 @@ export const userShifts = sqliteTable(
 			.notNull()
 			.default('accepted')
 	},
-	(table) => [uniqueIndex('user_shift_user_id_shift_id_unique').on(table.userId, table.shiftId)]
+	(table) => [
+		uniqueIndex('user_shift_user_id_shift_id_unique').on(table.userId, table.shiftId),
+		index('user_shift_shift_id_idx').on(table.shiftId)
+	]
 );
 
 export const userShiftsRelations = relations(userShifts, ({ one }) => ({

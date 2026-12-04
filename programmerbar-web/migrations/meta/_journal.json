@@ -225,6 +225,13 @@
       "when": 1791060339063,
       "tag": "0031_spicy_gauntlet",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1796418953792,
+      "tag": "0032_special_toad_men",
+      "breakpoints": true
     }
   ]
 }

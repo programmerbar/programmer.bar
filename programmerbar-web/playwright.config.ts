@@ -1,14 +1,22 @@
 /// <reference types="node" />
 import { defineConfig, devices } from '@playwright/test';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // Cloudflare preview server runs on port 8787
 const FRONTEND_URL = 'http://localhost:8787';
+const databaseDirectory =
+	process.env.PLAYWRIGHT_DATABASE_DIRECTORY ??
+	mkdtempSync(join(tmpdir(), 'programmerbar-playwright-'));
+process.env.PLAYWRIGHT_DATABASE_DIRECTORY = databaseDirectory;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
 	testDir: './tests',
+	globalSetup: './tests/setup/database.ts',
 	fullyParallel: true,
 	// Fail the build on CI if you accidentally left test.only in the source code.
 	forbidOnly: !!process.env.CI,
@@ -55,9 +63,9 @@ export default defineConfig({
 	// Run your local dev server before starting the tests
 	webServer: {
 		// Preview runs the build and starts the server
-		command: 'pnpm run preview',
-		url: FRONTEND_URL,
-		reuseExistingServer: !process.env.CI,
+		command: `pnpm run build && pnpm exec wrangler dev --persist-to "${databaseDirectory}"`,
+		url: `${FRONTEND_URL}/logg-inn`,
+		reuseExistingServer: false,
 		timeout: 120 * 1000,
 		stdout: 'ignore',
 		stderr: 'pipe'
